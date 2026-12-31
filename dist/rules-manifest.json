@@ -1,11 +1,11 @@
 {
     "schema_version": 1,
-    "version": "2026.12.31.193640",
-    "updated_at": "2026-12-31T19:36:40Z",
-    "rules_count": 23,
+    "version": "2026.12.31.234214",
+    "updated_at": "2026-12-31T23:42:14Z",
+    "rules_count": 29,
     "errors_count": 12,
-    "bytes": 16005,
-    "sha256": "d6ef40763eec2d6e2938ca8d19b09ff609d32c9eaded92f76d8b08b924879f61",
-    "signature": "YIhgrSlrggOrFZhMP6XjHpesEzzurL3VlNcPMLCwqXlkdIZruGtIMNHiuSp6jPZ3oL8u6tJDYJWxBblre89MDg==",
+    "bytes": 19678,
+    "sha256": "acd4fd284a17c8afb54494e5583df3ef12bafeffe6b06bf3222be9ed575392a8",
+    "signature": "SpOMT2NBjlvqOwY8Kg6m2NqDhipgOQNv1Gue19vG7ojc29h71JmRXBDPftYqPp7nxUgijZN4G7urfiRtS9PjDg==",
     "url": "https://raw.githubusercontent.com/AmiiirCom/wp-smart-request-manager/rules-data/dist/rules.json"
 }
