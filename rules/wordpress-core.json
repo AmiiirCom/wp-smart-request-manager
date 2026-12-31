@@ -1,0 +1,223 @@
+{
+  "type": "rules",
+  "rules": [
+    {
+      "id": "wp-org-core-version-check",
+      "priority": 120,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/core/version-check"
+        ]
+      },
+      "category": "core-update",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "بررسی به‌روزرسانی هسته وردپرس"
+      },
+      "desc": {
+        "fa": "نسخه وردپرس، PHP و پایگاه‌داده را برای یافتن نسخه جدید هسته بررسی می‌کند."
+      },
+      "hint": {
+        "fa": "در صورت کندی می‌توانید موقتاً تایم‌اوت محدود بدهید، اما دوره‌ای برای امنیت آزاد کنید."
+      }
+    },
+    {
+      "id": "wp-org-plugins-update-check",
+      "priority": 120,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/plugins/update-check"
+        ]
+      },
+      "category": "core-update",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "بررسی به‌روزرسانی افزونه‌ها"
+      },
+      "desc": {
+        "fa": "فهرست افزونه‌های نصب‌شده را برای نمایش اعلان نسخه جدید ارسال می‌کند."
+      },
+      "hint": {
+        "fa": "مسدودسازی آن اعلان‌های امنیتی افزونه‌ها را پنهان می‌کند؛ ترجیحاً فقط با تایم‌اوت کنترل شود."
+      }
+    },
+    {
+      "id": "wp-org-plugins-info",
+      "priority": 120,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/plugins/info"
+        ]
+      },
+      "category": "core-info",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "دریافت جزئیات یک افزونه"
+      },
+      "desc": {
+        "fa": "اطلاعات و آیکون افزونه را از مخزن رسمی دریافت می‌کند (افزونه‌های غیرمخزن معمولاً 404 می‌گیرند)."
+      },
+      "hint": {
+        "fa": "در بارگذاری عادی پیشخوان غیرضروری است و در محدوده پیشخوان معمولاً بی‌خطر مسدود می‌شود."
+      }
+    },
+    {
+      "id": "wp-org-themes-update-check",
+      "priority": 120,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/themes/update-check"
+        ]
+      },
+      "category": "core-update",
+      "risk": "safe",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 2
+      },
+      "title": {
+        "fa": "بررسی به‌روزرسانی پوسته‌ها"
+      },
+      "desc": {
+        "fa": "نسخه جدید پوسته‌های مخزن رسمی وردپرس را بررسی می‌کند."
+      },
+      "hint": {
+        "fa": "در صورت استفاده از پوسته تجاری غیرمخزن معمولاً در پیشخوان روزمره کاربردی ندارد."
+      }
+    },
+    {
+      "id": "wp-org-events",
+      "priority": 120,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/events"
+        ]
+      },
+      "category": "core-news",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "رویدادها و اخبار پیشخوان وردپرس"
+      },
+      "desc": {
+        "fa": "برای پر کردن ویجت رویدادها و اخبار در صفحه اصلی پیشخوان فراخوانی می‌شود."
+      },
+      "hint": {
+        "fa": "غیرضروری؛ می‌توانید بدون نگرانی در محدوده پیشخوان مسدود کنید."
+      }
+    },
+    {
+      "id": "wp-org-generic",
+      "priority": 110,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ]
+      },
+      "category": "core",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "سرویس عمومی مخزن وردپرس"
+      },
+      "desc": {
+        "fa": "ارتباط عمومی با api.wordpress.org برای ترجمه، بررسی نسخه یا اطلاعات مخزن."
+      },
+      "hint": {
+        "fa": "مسیر و منشأ را بررسی کنید؛ در صورت کندی می‌توانید تایم‌اوت محدود تعریف کنید."
+      }
+    },
+    {
+      "id": "wc-translate-wpcom",
+      "priority": 100,
+      "match": {
+        "host_contains": [
+          "translate.wordpress.com"
+        ]
+      },
+      "category": "translations",
+      "risk": "safe",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 2
+      },
+      "title": {
+        "fa": "بررسی ترجمه خودکار ووکامرس"
+      },
+      "desc": {
+        "fa": "ووکامرس برای دریافت فایل‌های به‌روز ترجمه به سرور translate.wordpress.com متصل می‌شود."
+      },
+      "hint": {
+        "fa": "روی برخی سرورها کند یا تایم‌اوت می‌شود. می‌توانید در محدوده پیشخوان مسدود یا با تایم‌اوت ۱ تا ۲ ثانیه محدود کنید."
+      }
+    },
+    {
+      "id": "automattic-gravatar",
+      "priority": 70,
+      "match": {
+        "host_contains": [
+          "jetpack",
+          "wordpress.com",
+          "wp.com",
+          "gravatar"
+        ]
+      },
+      "category": "external-service",
+      "risk": "safe",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 2
+      },
+      "title": {
+        "fa": "سرویس جانبی Automattic / Gravatar"
+      },
+      "desc": {
+        "fa": "دریافت آواتار، آمار یا سرویس‌های متصل به WordPress.com."
+      },
+      "hint": {
+        "fa": "معمولاً غیرحیاتی است؛ در صورت ایجاد کندی قابل محدودسازی است."
+      }
+    }
+  ]
+}
