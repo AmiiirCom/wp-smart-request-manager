@@ -1,0 +1,94 @@
+{
+  "type": "rules",
+  "rules": [
+    {
+      "id": "payment-gateways",
+      "priority": 100,
+      "match": {
+        "host_contains": [
+          "shaparak",
+          "zarinpal",
+          "behpardakht",
+          "mellat",
+          "sadad",
+          "bmi.ir",
+          "sep.ir",
+          "pec.ir",
+          "pasargad",
+          "pep.co",
+          "zibal",
+          "idpay",
+          "nextpay",
+          "novin",
+          "payping",
+          "vandar",
+          "snapppay",
+          "digipay",
+          "tara",
+          "bitpay",
+          "stripe.com",
+          "paypal.com",
+          "aqayepardakht",
+          "jibit",
+          "pay.ir"
+        ]
+      },
+      "category": "payment",
+      "risk": "critical",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "درگاه پرداخت یا سرویس مالی"
+      },
+      "desc": {
+        "fa": "ارتباط بانکی برای ایجاد تراکنش، دریافت توکن یا تأیید پرداخت سفارش‌ها."
+      },
+      "hint": {
+        "fa": "به‌هیچ‌وجه مسدود نکنید و تایم‌اوت آن را کوتاه نکنید؛ در صورت بستن، پرداخت و تأیید سفارش‌ها قطع می‌شود."
+      }
+    },
+    {
+      "id": "sms-otp-providers",
+      "priority": 100,
+      "match": {
+        "host_contains": [
+          "kavenegar",
+          "melipayamak",
+          "farazsms",
+          "ippanel",
+          "sms.ir",
+          "ghasedak",
+          "payam-resan",
+          "mediana",
+          "raygansms",
+          "niksms",
+          "asanak",
+          "sibsms",
+          "twilio.com",
+          "rangine",
+          "payamito",
+          "sms"
+        ]
+      },
+      "category": "sms",
+      "risk": "critical",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سامانه پیامک یا کد تأیید (OTP)"
+      },
+      "desc": {
+        "fa": "ارسال پیامک وضعیت سفارش، اطلاع‌رسانی مدیر یا کد ورود کاربران."
+      },
+      "hint": {
+        "fa": "توصیه می‌شود همیشه آزاد بماند تا ارسال پیامک و ورود پیامکی با اختلال مواجه نشود."
+      }
+    }
+  ]
+}
