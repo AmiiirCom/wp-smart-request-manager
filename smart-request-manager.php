@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/AmiiirCom/wp-smart-request-manager
  * Update URI:        https://github.com/AmiiirCom/wp-smart-request-manager
  * Description:       پایش، ردیابی دقیق منشأ و کنترل هوشمند درخواست‌های خروجی خارجی وردپرس با حداقل سربار و به‌روزرسانی امن.
- * Version:           0.3.2
+ * Version:           0.3.4
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Amir Esmaeili
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SRM_VERSION', '0.3.2' );
+define( 'SRM_VERSION', '0.3.4' );
 define( 'SRM_DB_VERSION', '1.2.0' );
 define( 'SRM_FILE', __FILE__ );
 define( 'SRM_DIR', plugin_dir_path( __FILE__ ) );
