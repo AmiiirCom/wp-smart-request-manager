@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $srm_active_status = $srm_filters['status'] ?? '';
 $srm_total_kb      = round( (float) $srm_metrics['table_kb'] + (float) $srm_metrics['index_kb'] + (float) $srm_metrics['settings_kb'], 2 );
-$srm_error_notices = array( 'invalid_host', 'internal_host', 'rules_update_failed' );
+$srm_error_notices = array( 'invalid_host', 'internal_host', 'rules_update_failed', 'plugin_update_failed' );
 $srm_wrap_classes  = 'wrap srm-wrap';
 if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 	$srm_wrap_classes .= ' srm-compact';

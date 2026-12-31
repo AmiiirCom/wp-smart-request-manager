@@ -11,6 +11,7 @@ namespace SmartRequestManager;
 
 use SmartRequestManager\Admin\AdminBar;
 use SmartRequestManager\Admin\AdminController;
+use SmartRequestManager\Update\PluginUpdater;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -88,9 +89,10 @@ final class Plugin {
 		// Admin bar indicator only runs when the admin bar is actually displayed.
 		( new AdminBar( $this->settings ) )->register_hooks();
 
-		// Lazy-load admin classes exclusively inside wp-admin.
+		// Lazy-load admin & updater classes exclusively inside wp-admin.
 		if ( is_admin() ) {
 			add_action( 'admin_init', array( $this, 'maybe_upgrade_db' ), 5 );
+			( new PluginUpdater() )->register_hooks();
 			$this->admin = new AdminController( $this->settings, $this->repository );
 			$this->admin->register_hooks();
 		}

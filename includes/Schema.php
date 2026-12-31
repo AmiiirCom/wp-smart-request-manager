@@ -105,7 +105,7 @@ final class Schema {
 	}
 
 	/**
-	 * Drops the custom table and deletes all plugin options for the current site.
+	 * Drops the custom table and deletes all plugin options and update transients.
 	 */
 	public static function purge_all(): void {
 		global $wpdb;
@@ -117,5 +117,8 @@ final class Schema {
 		delete_option( SRM_OPTION_SETTINGS );
 		delete_option( SRM_OPTION_RULE_INDEX );
 		delete_option( SRM_OPTION_DB_VERSION );
+		delete_option( RulesStore::OPTION_REMOTE_RULES );
+		delete_option( RulesStore::OPTION_REMOTE_META );
+		delete_site_transient( 'srm_plugin_update_cache' );
 	}
 }

@@ -13,6 +13,7 @@ use SmartRequestManager\Repository;
 use SmartRequestManager\RulesStore;
 use SmartRequestManager\Schema;
 use SmartRequestManager\Settings;
+use SmartRequestManager\Update\PluginUpdater;
 use SmartRequestManager\Update\RulesUpdater;
 use SmartRequestManager\UrlNormalizer;
 
@@ -216,6 +217,18 @@ final class AdminController {
 				$tab = 'settings';
 				break;
 
+			case 'check_plugin_update':
+				$res = PluginUpdater::check_now();
+				if ( is_wp_error( $res ) ) {
+					$notice = 'plugin_update_failed';
+				} elseif ( 'available' === $res ) {
+					$notice = 'plugin_update_available';
+				} else {
+					$notice = 'plugin_up_to_date';
+				}
+				$tab = 'settings';
+				break;
+
 			case 'delete_internal':
 				$this->repository->delete_internal_rows();
 				$notice = 'internal_cleaned';
@@ -282,8 +295,9 @@ final class AdminController {
 			RulesUpdater::maybe_auto_check();
 		}
 
-		$srm_rules_info = RulesStore::get_active_info();
-		$srm_rules_meta = RulesUpdater::get_meta();
+		$srm_rules_info    = RulesStore::get_active_info();
+		$srm_rules_meta    = RulesUpdater::get_meta();
+		$srm_update_status = PluginUpdater::get_status();
 
 		$srm_msg_key  = isset( $_GET['srm_msg'] ) ? sanitize_key( (string) wp_unslash( $_GET['srm_msg'] ) ) : '';
 		$srm_messages = $this->notice_messages();
@@ -404,23 +418,26 @@ final class AdminController {
 	 */
 	private function notice_messages(): array {
 		return array(
-			'rules_saved'         => __( 'تغییرات قوانین با موفقیت ذخیره شد.', 'smart-request-manager' ),
-			'manual_added'        => __( 'قانون دستی ثبت شد.', 'smart-request-manager' ),
-			'invalid_host'        => __( 'دامنه یا نشانی IP واردشده معتبر نیست.', 'smart-request-manager' ),
-			'internal_host'       => __( 'درخواست‌های داخلی سایت (دامنه خود سایت، localhost یا IP محلی) توسط افزونه نادیده گرفته می‌شوند و امکان ثبت قانون برای آن‌ها وجود ندارد.', 'smart-request-manager' ),
-			'deleted'             => __( 'رکورد از فهرست حذف شد (در صورت فراخوانی مجدد دوباره ثبت خواهد شد).', 'smart-request-manager' ),
-			'origin_queued'       => __( 'این درخواست برای بررسی مجدد منشأ و علت علامت‌گذاری شد. با اجرای بعدی آن، اطلاعات به‌روزرسانی می‌شود.', 'smart-request-manager' ),
-			'all_origins_queued'  => __( 'تمام درخواست‌های غیر دستی برای ردیابی پیشرفته مجدد (علت، زنجیره هوک و Stack Trace) صف‌بندی شدند.', 'smart-request-manager' ),
-			'internal_cleaned'    => __( 'رکوردهای داخلی قدیمی با موفقیت پاک‌سازی شدند.', 'smart-request-manager' ),
-			'marked_seen'         => __( 'تمام درخواست‌های جدید به‌عنوان بررسی‌شده علامت خوردند.', 'smart-request-manager' ),
-			'bypass_on'           => __( 'آزادسازی موقت فعال شد. تا پایان مدت تعیین‌شده همه درخواست‌ها بدون محدودیت عبور می‌کنند.', 'smart-request-manager' ),
-			'bypass_off'          => __( 'آزادسازی موقت لغو شد و قوانین دوباره اعمال می‌شوند.', 'smart-request-manager' ),
-			'settings_saved'      => __( 'تنظیمات افزونه ذخیره شد.', 'smart-request-manager' ),
-			'rules_updated'       => __( 'دیتابیس تحلیل و شناسایی با موفقیت به آخرین نسخه امضاشده بروزرسانی شد.', 'smart-request-manager' ),
-			'rules_up_to_date'    => __( 'دیتابیس تحلیل و شناسایی در حال حاضر کاملاً به‌روز است.', 'smart-request-manager' ),
-			'rules_update_failed' => __( 'بروزرسانی دیتابیس تحلیل ناموفق بود؛ جزئیات خطا در تب تنظیمات نمایش داده شده است.', 'smart-request-manager' ),
-			'stats_reset'         => __( 'آمار تعداد و زمان پاسخ بازنشانی شد. قوانین و اطلاعات منشأ حفظ شدند.', 'smart-request-manager' ),
-			'registry_cleared'    => __( 'تمام رکوردهای ثبت‌شده پاک‌سازی شدند.', 'smart-request-manager' ),
+			'rules_saved'             => __( 'تغییرات قوانین با موفقیت ذخیره شد.', 'smart-request-manager' ),
+			'manual_added'            => __( 'قانون دستی ثبت شد.', 'smart-request-manager' ),
+			'invalid_host'            => __( 'دامنه یا نشانی IP واردشده معتبر نیست.', 'smart-request-manager' ),
+			'internal_host'           => __( 'درخواست‌های داخلی سایت (دامنه خود سایت، localhost یا IP محلی) توسط افزونه نادیده گرفته می‌شوند و امکان ثبت قانون برای آن‌ها وجود ندارد.', 'smart-request-manager' ),
+			'deleted'                 => __( 'رکورد از فهرست حذف شد (در صورت فراخوانی مجدد دوباره ثبت خواهد شد).', 'smart-request-manager' ),
+			'origin_queued'           => __( 'این درخواست برای بررسی مجدد منشأ و علت علامت‌گذاری شد. با اجرای بعدی آن، اطلاعات به‌روزرسانی می‌شود.', 'smart-request-manager' ),
+			'all_origins_queued'      => __( 'تمام درخواست‌های غیر دستی برای ردیابی پیشرفته مجدد (علت، زنجیره هوک و Stack Trace) صف‌بندی شدند.', 'smart-request-manager' ),
+			'internal_cleaned'        => __( 'رکوردهای داخلی قدیمی با موفقیت پاک‌سازی شدند.', 'smart-request-manager' ),
+			'marked_seen'             => __( 'تمام درخواست‌های جدید به‌عنوان بررسی‌شده علامت خوردند.', 'smart-request-manager' ),
+			'bypass_on'               => __( 'آزادسازی موقت فعال شد. تا پایان مدت تعیین‌شده همه درخواست‌ها بدون محدودیت عبور می‌کنند.', 'smart-request-manager' ),
+			'bypass_off'              => __( 'آزادسازی موقت لغو شد و قوانین دوباره اعمال می‌شوند.', 'smart-request-manager' ),
+			'settings_saved'          => __( 'تنظیمات افزونه ذخیره شد.', 'smart-request-manager' ),
+			'rules_updated'           => __( 'دیتابیس تحلیل و شناسایی با موفقیت به آخرین نسخه امضاشده بروزرسانی شد.', 'smart-request-manager' ),
+			'rules_up_to_date'        => __( 'دیتابیس تحلیل و شناسایی در حال حاضر کاملاً به‌روز است.', 'smart-request-manager' ),
+			'rules_update_failed'     => __( 'بروزرسانی دیتابیس تحلیل ناموفق بود؛ جزئیات خطا در تب تنظیمات نمایش داده شده است.', 'smart-request-manager' ),
+			'plugin_update_available' => __( 'بروزرسانی جدیدی برای افزونه موجود است. می‌توانید از صفحه افزونه‌های وردپرس آن را نصب کنید.', 'smart-request-manager' ),
+			'plugin_up_to_date'       => __( 'افزونه در حال حاضر به‌روز است.', 'smart-request-manager' ),
+			'plugin_update_failed'    => __( 'بررسی بروزرسانی افزونه ناموفق بود؛ جزئیات خطا در تب تنظیمات نمایش داده شده است.', 'smart-request-manager' ),
+			'stats_reset'             => __( 'آمار تعداد و زمان پاسخ بازنشانی شد. قوانین و اطلاعات منشأ حفظ شدند.', 'smart-request-manager' ),
+			'registry_cleared'        => __( 'تمام رکوردهای ثبت‌شده پاک‌سازی شدند.', 'smart-request-manager' ),
 		);
 	}
 }

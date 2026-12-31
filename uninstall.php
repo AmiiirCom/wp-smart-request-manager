@@ -2,7 +2,7 @@
 /**
  * Uninstall routine for Smart Request Manager.
  *
- * Removes the custom database table and all plugin options across
+ * Removes the custom database table, options, and update transients across
  * single-site and multisite installations.
  *
  * @package SmartRequestManager
@@ -27,6 +27,9 @@ $srm_cleanup_site = static function (): void {
 	delete_option( 'srm_settings' );
 	delete_option( 'srm_rule_index' );
 	delete_option( 'srm_db_version' );
+	delete_option( 'srm_remote_rules' );
+	delete_option( 'srm_remote_rules_meta' );
+	delete_site_transient( 'srm_plugin_update_cache' );
 };
 
 if ( is_multisite() ) {

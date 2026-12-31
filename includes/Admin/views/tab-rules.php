@@ -1,6 +1,7 @@
 <?php
 /**
- * Clean 6-column requests table with native WordPress Screen Options support.
+ * Clean 6-column requests table with native WordPress Screen Options support
+ * and one-click JSON rule template export for unknown endpoints.
  *
  * @package SmartRequestManager
  *
@@ -210,6 +211,35 @@ $srm_pagination_base = add_query_arg(
 					$srm_resp_bytes  = (int) ( $srm_row['resp_bytes'] ?? 0 );
 					$srm_is_slow     = $srm_max_ms >= $srm_slow_ms;
 					$srm_is_err      = str_starts_with( $srm_last_st, 'ERR:' ) || 1 === preg_match( '/^HTTP [45]/', $srm_last_st );
+					$srm_has_rule    = '' !== (string) ( $srm_hint['rule_id'] ?? '' );
+
+					$srm_json_tpl = '';
+					if ( ! $srm_has_rule && empty( $srm_row['is_manual'] ) ) {
+						$srm_rule_id_raw = strtolower( (string) preg_replace( '/[^a-z0-9]+/i', '-', (string) $srm_row['host'] ) );
+						$srm_rule_id     = trim( (string) preg_replace( '/-+/', '-', $srm_rule_id_raw ), '-' );
+						if ( '' === $srm_rule_id || 1 !== preg_match( '/^[a-z0-9]/', $srm_rule_id ) ) {
+							$srm_rule_id = 'rule-' . substr( $srm_sig, 0, 8 );
+						}
+						$srm_rule_id  = substr( $srm_rule_id, 0, 60 );
+						$srm_tpl_arr  = array(
+							'id'        => $srm_rule_id,
+							'priority'  => 90,
+							'match'     => array(
+								'host_exact' => array( strtolower( (string) $srm_row['host'] ) ),
+							),
+							'category'  => 'general',
+							'risk'      => in_array( (string) $srm_hint['risk'], array( 'critical', 'caution', 'safe' ), true ) ? (string) $srm_hint['risk'] : 'caution',
+							'recommend' => array(
+								'status'      => 'allow',
+								'scope'       => 'all',
+								'timeout_sec' => 0,
+							),
+							'title'     => array( 'fa' => (string) $srm_hint['title'] ),
+							'desc'      => array( 'fa' => 'توضیح کوتاه درباره کاربرد این سرویس خارجی.' ),
+							'hint'      => array( 'fa' => 'توصیه مدیریتی برای آزاد، محدود یا مسدود کردن این درخواست.' ),
+						);
+						$srm_json_tpl = (string) wp_json_encode( $srm_tpl_arr, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+					}
 					?>
 					<tr class="<?php echo ! empty( $srm_row['is_new'] ) ? 'srm-row-new' : ''; ?>">
 						<!-- 1. Endpoint -->
@@ -396,6 +426,13 @@ $srm_pagination_base = add_query_arg(
 								<?php foreach ( $srm_hint['warnings'] as $srm_warn_msg ) : ?>
 									<div class="srm-hint-chip"><?php echo esc_html( $srm_warn_msg ); ?></div>
 								<?php endforeach; ?>
+							<?php endif; ?>
+							<?php if ( '' !== $srm_json_tpl ) : ?>
+								<div style="margin-top:6px;">
+									<button type="button" class="srm-copy-btn" data-srm-copy="<?php echo esc_attr( $srm_json_tpl ); ?>" title="<?php esc_attr_e( 'کپی قالب آماده برای افزودن به فایل rules/*.json روی گیتهاب', 'smart-request-manager' ); ?>">
+										<?php esc_html_e( 'کپی الگوی JSON', 'smart-request-manager' ); ?>
+									</button>
+								</div>
 							<?php endif; ?>
 						</td>
 

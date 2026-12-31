@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin settings, database health metrics, remote rules updater, and maintenance tools view.
+ * Plugin settings, database health metrics, remote rules & plugin updater, and maintenance tools view.
  *
  * @package SmartRequestManager
  *
@@ -9,6 +9,7 @@
  * @var int                  $srm_internal_count
  * @var array<string, mixed> $srm_rules_info
  * @var array<string, mixed> $srm_rules_meta
+ * @var array<string, mixed> $srm_update_status
  */
 
 declare( strict_types=1 );
@@ -106,57 +107,73 @@ $srm_total_kb   = round( (float) $srm_metrics['table_kb'] + (float) $srm_metrics
 
 	<hr class="srm-divider">
 
-	<h2 class="srm-card-title"><?php esc_html_e( 'دیتابیس تحلیل و شناسایی (GitHub)', 'smart-request-manager' ); ?></h2>
+	<h2 class="srm-card-title"><?php esc_html_e( 'بروزرسانی امن از GitHub', 'smart-request-manager' ); ?></h2>
 	<div class="srm-metrics-grid">
 		<div class="srm-metric-item">
-			<span class="srm-metric-label"><?php esc_html_e( 'نسخه فعال قوانین', 'smart-request-manager' ); ?></span>
-			<strong class="srm-metric-code"><?php echo esc_html( (string) $srm_rules_info['version'] ); ?></strong>
+			<span class="srm-metric-label"><?php esc_html_e( 'وضعیت بروزرسانی افزونه', 'smart-request-manager' ); ?></span>
 			<span class="srm-metric-val">
+				<?php if ( ! empty( $srm_update_status['has_update'] ) ) : ?>
+					<strong><?php esc_html_e( 'بروزرسانی جدید آماده است', 'smart-request-manager' ); ?></strong>
+				<?php elseif ( ! empty( $srm_update_status['checked_ok'] ) ) : ?>
+					<?php esc_html_e( 'افزونه به‌روز است', 'smart-request-manager' ); ?>
+				<?php else : ?>
+					<?php esc_html_e( 'آماده بررسی', 'smart-request-manager' ); ?>
+				<?php endif; ?>
+			</span>
+			<?php if ( (int) $srm_update_status['last_check'] > 0 ) : ?>
+				<span class="srm-metric-label">
+					<?php
+					printf(
+						/* translators: %s: human readable diff. */
+						esc_html__( 'آخرین بررسی: %s پیش', 'smart-request-manager' ),
+						esc_html( human_time_diff( (int) $srm_update_status['last_check'], time() ) )
+					);
+					?>
+				</span>
+			<?php endif; ?>
+			<?php if ( '' !== (string) $srm_update_status['last_error'] ) : ?>
+				<span class="srm-metric-val srm-text-danger"><?php echo esc_html( (string) $srm_update_status['last_error'] ); ?></span>
+			<?php endif; ?>
+			<?php if ( ! empty( $srm_update_status['has_update'] ) ) : ?>
+				<a href="<?php echo esc_url( admin_url( 'plugins.php' ) ); ?>" class="button button-small button-primary" style="align-self:flex-start;margin-top:4px;">
+					<?php esc_html_e( 'رفتن به صفحه افزونه‌ها برای نصب', 'smart-request-manager' ); ?>
+				</a>
+			<?php endif; ?>
+		</div>
+
+		<div class="srm-metric-item">
+			<span class="srm-metric-label"><?php esc_html_e( 'دیتابیس تحلیل و شناسایی', 'smart-request-manager' ); ?></span>
+			<span class="srm-metric-val">
+				<?php
+				printf(
+					/* translators: 1: rules count, 2: error patterns count. */
+					esc_html__( '%1$d قاعده و %2$d الگوی خطا', 'smart-request-manager' ),
+					(int) $srm_rules_info['rules_count'],
+					(int) $srm_rules_info['errors_count']
+				);
+				?>
+			</span>
+			<span class="srm-metric-label">
 				<?php
 				echo esc_html(
 					'remote' === $srm_rules_info['source']
-						? __( 'منبع: ریموت (تأییدشده با Ed25519)', 'smart-request-manager' )
+						? __( 'منبع: ریموت GitHub (تأییدشده با Ed25519)', 'smart-request-manager' )
 						: ( 'bundled' === $srm_rules_info['source']
 							? __( 'منبع: نسخه پایه همراه افزونه', 'smart-request-manager' )
 							: __( 'منبع: تحلیل کلیدواژه‌ای پیش‌فرض', 'smart-request-manager' ) )
 				);
 				?>
 			</span>
-		</div>
-		<div class="srm-metric-item">
-			<span class="srm-metric-label"><?php esc_html_e( 'تعداد قواعد و خطاها', 'smart-request-manager' ); ?></span>
-			<strong class="srm-metric-total"><?php echo esc_html( number_format_i18n( (int) $srm_rules_info['rules_count'] ) ); ?></strong>
-			<span class="srm-metric-val">
-				<?php
-				printf(
-					/* translators: %d: error explanation count. */
-					esc_html__( '%d الگوی خطای cURL/HTTP', 'smart-request-manager' ),
-					(int) $srm_rules_info['errors_count']
-				);
-				?>
-			</span>
-		</div>
-		<div class="srm-metric-item">
-			<span class="srm-metric-label"><?php esc_html_e( 'آخرین بررسی', 'smart-request-manager' ); ?></span>
-			<span class="srm-metric-val">
-				<?php
-				if ( (int) $srm_rules_meta['last_check'] > 0 ) {
-					printf(
-						/* translators: %s: human readable diff. */
-						esc_html__( '%s پیش', 'smart-request-manager' ),
-						esc_html( human_time_diff( (int) $srm_rules_meta['last_check'], time() ) )
-					);
-				} else {
-					esc_html_e( 'هنوز بررسی نشده', 'smart-request-manager' );
-				}
-				?>
-			</span>
+			<code class="srm-metric-code"><?php echo esc_html( (string) $srm_rules_info['version'] ); ?></code>
 			<?php if ( '' !== (string) $srm_rules_meta['last_error'] ) : ?>
 				<span class="srm-metric-val srm-text-danger"><?php echo esc_html( (string) $srm_rules_meta['last_error'] ); ?></span>
 			<?php endif; ?>
 		</div>
 	</div>
-	<p>
+	<p class="srm-danger-actions">
+		<button type="submit" name="srm_task" value="check_plugin_update" class="button">
+			<?php esc_html_e( 'بررسی آپدیت افزونه', 'smart-request-manager' ); ?>
+		</button>
 		<button type="submit" name="srm_task" value="update_rules" class="button">
 			<?php esc_html_e( 'بررسی و بروزرسانی دیتابیس تحلیل', 'smart-request-manager' ); ?>
 		</button>
