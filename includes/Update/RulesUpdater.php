@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SmartRequestManager\Update;
 
+use SmartRequestManager\Interceptor;
 use SmartRequestManager\RulesStore;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -75,7 +76,7 @@ final class RulesUpdater {
 		$now  = time();
 
 		if ( ! SignatureVerifier::is_allowed_url( self::MANIFEST_URL ) ) {
-			$err = new \WP_Error( 'srm_blocked_url', __( 'آدرس مانیفست قوانین مجاز نیست.', 'smart-request-manager' ) );
+			$err = new \WP_Error( 'srm_blocked_url', __( 'نشانی فهرست قوانین مجاز نیست.', 'smart-request-manager' ) );
 			self::record_error( $meta, $now, $err->get_error_message() );
 			return $err;
 		}
@@ -87,14 +88,16 @@ final class RulesUpdater {
 			$headers['If-None-Match'] = $meta['manifest_etag'];
 		}
 
-		$manifest_res = wp_remote_get(
-			self::MANIFEST_URL,
-			array(
-				'timeout'             => 5,
-				'redirection'         => 2,
-				'sslverify'           => true,
-				'limit_response_size' => 16384,
-				'headers'             => $headers,
+		$manifest_res = Interceptor::run_silently(
+			static fn() => wp_remote_get(
+				self::MANIFEST_URL,
+				array(
+					'timeout'             => 5,
+					'redirection'         => 3,
+					'sslverify'           => true,
+					'limit_response_size' => 16384,
+					'headers'             => $headers,
+				)
 			)
 		);
 
@@ -116,7 +119,7 @@ final class RulesUpdater {
 				'srm_manifest_http',
 				sprintf(
 					/* translators: %d: HTTP status code. */
-					__( 'دریافت مانیفست قوانین ناموفق بود (HTTP %d).', 'smart-request-manager' ),
+					__( 'دریافت فهرست قوانین ناموفق بود (HTTP %d).', 'smart-request-manager' ),
 					$code
 				)
 			);
@@ -136,13 +139,13 @@ final class RulesUpdater {
 			empty( $manifest['signature'] ) || ! is_string( $manifest['signature'] ) ||
 			empty( $manifest['url'] ) || ! is_string( $manifest['url'] )
 		) {
-			$err = new \WP_Error( 'srm_manifest_invalid', __( 'ساختار مانیفست قوانین معتبر یا سازگار نیست.', 'smart-request-manager' ) );
+			$err = new \WP_Error( 'srm_manifest_invalid', __( 'ساختار فهرست قوانین معتبر نیست.', 'smart-request-manager' ) );
 			self::record_error( $meta, $now, $err->get_error_message() );
 			return $err;
 		}
 
 		if ( ! SignatureVerifier::is_allowed_url( $manifest['url'] ) ) {
-			$err = new \WP_Error( 'srm_rules_url_blocked', __( 'آدرس فایل قوانین در لیست مجاز GitHub نیست.', 'smart-request-manager' ) );
+			$err = new \WP_Error( 'srm_rules_url_blocked', __( 'نشانی فایل قوانین مجاز نیست.', 'smart-request-manager' ) );
 			self::record_error( $meta, $now, $err->get_error_message() );
 			return $err;
 		}
@@ -158,15 +161,17 @@ final class RulesUpdater {
 			return 'up_to_date';
 		}
 
-		// Download the actual rules.json bundle.
-		$rules_res = wp_remote_get(
-			$manifest['url'],
-			array(
-				'timeout'             => 8,
-				'redirection'         => 2,
-				'sslverify'           => true,
-				'limit_response_size' => self::MAX_BYTES,
-				'headers'             => array( 'Accept' => 'application/json' ),
+		$rules_url = (string) $manifest['url'];
+		$rules_res = Interceptor::run_silently(
+			static fn() => wp_remote_get(
+				$rules_url,
+				array(
+					'timeout'             => 8,
+					'redirection'         => 3,
+					'sslverify'           => true,
+					'limit_response_size' => self::MAX_BYTES,
+					'headers'             => array( 'Accept' => 'application/json' ),
+				)
 			)
 		);
 
@@ -181,7 +186,7 @@ final class RulesUpdater {
 				'srm_rules_http',
 				sprintf(
 					/* translators: %d: HTTP status code. */
-					__( 'دانلود فایل قوانین ناموفق بود (HTTP %d).', 'smart-request-manager' ),
+					__( 'دریافت فایل قوانین ناموفق بود (HTTP %d).', 'smart-request-manager' ),
 					$rules_code
 				)
 			);
@@ -196,29 +201,25 @@ final class RulesUpdater {
 			return $err;
 		}
 
-		// Cryptographic verification: SHA-256 + Ed25519 signature.
 		$verified = SignatureVerifier::verify_bytes( $rules_body, $manifest['sha256'], $manifest['signature'] );
 		if ( is_wp_error( $verified ) ) {
 			self::record_error( $meta, $now, $verified->get_error_message() );
 			return $verified;
 		}
 
-		// Structural and regex safety validation.
 		$decoded = json_decode( $rules_body, true );
 		if ( ! RulesStore::is_valid_bundle( $decoded ) ) {
-			$err = new \WP_Error( 'srm_rules_schema', __( 'فایل قوانین دریافت‌شده معتبر یا سازگار با این نسخه نیست.', 'smart-request-manager' ) );
+			$err = new \WP_Error( 'srm_rules_schema', __( 'فایل قوانین با این نسخه سازگار نیست.', 'smart-request-manager' ) );
 			self::record_error( $meta, $now, $err->get_error_message() );
 			return $err;
 		}
 
-		// Ensure the signed bundle version matches the manifest version.
 		if ( (string) $decoded['version'] !== $manifest['version'] ) {
-			$err = new \WP_Error( 'srm_rules_version_mismatch', __( 'نسخه فایل قوانین با مانیفست مطابقت ندارد.', 'smart-request-manager' ) );
+			$err = new \WP_Error( 'srm_rules_version_mismatch', __( 'نسخه فایل قوانین با فهرست مطابقت ندارد.', 'smart-request-manager' ) );
 			self::record_error( $meta, $now, $err->get_error_message() );
 			return $err;
 		}
 
-		// Atomic write with autoload explicitly disabled.
 		if ( false === get_option( RulesStore::OPTION_REMOTE_RULES, false ) ) {
 			add_option( RulesStore::OPTION_REMOTE_RULES, $rules_body, '', false );
 		} else {

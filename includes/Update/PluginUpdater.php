@@ -9,15 +9,14 @@ declare( strict_types=1 );
 
 namespace SmartRequestManager\Update;
 
+use SmartRequestManager\Interceptor;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
  * Integrates GitHub Releases update.json with WordPress's built-in plugin upgrader.
- *
- * Enforces HTTPS GitHub host allowlist, SHA-256 digest, Ed25519 signature verification,
- * PHP/WP compatibility checks, and downgrade protection.
  */
 final class PluginUpdater {
 
@@ -80,7 +79,6 @@ final class PluginUpdater {
 			return $manifest;
 		}
 
-		// Clear WordPress core plugin update transient so plugins.php reflects changes immediately.
 		delete_site_transient( 'update_plugins' );
 
 		return self::is_installable_update( $manifest ) ? 'available' : 'up_to_date';
@@ -171,8 +169,8 @@ final class PluginUpdater {
 			'tested'        => (string) ( $manifest['tested'] ?? '7.0' ),
 			'last_updated'  => (string) ( $manifest['released_at'] ?? '' ),
 			'sections'      => array(
-				'description' => esc_html__( 'پایش، ردیابی دقیق منشأ و علت، و کنترل درخواست‌های خروجی خارجی HTTP در وردپرس بدون ایجاد autoload.', 'smart-request-manager' ),
-				'changelog'   => '' !== $changelog ? $changelog : esc_html__( 'جزئیات تغییرات در صفحه Releases گیتهاب موجود است.', 'smart-request-manager' ),
+				'description' => esc_html__( 'پایش و کنترل درخواست‌های خروجی خارجی در وردپرس.', 'smart-request-manager' ),
+				'changelog'   => '' !== $changelog ? $changelog : esc_html__( 'جزئیات تغییرات در گیتهاب موجود است.', 'smart-request-manager' ),
 			),
 		);
 	}
@@ -180,10 +178,10 @@ final class PluginUpdater {
 	/**
 	 * Downloads and cryptographically verifies the release ZIP BEFORE WordPress extracts it.
 	 *
-	 * @param mixed  $reply      Existing reply or false.
-	 * @param mixed  $package    Package URL.
-	 * @param mixed  $upgrader   WP_Upgrader instance.
-	 * @param mixed  $hook_extra Extra context args.
+	 * @param mixed $reply      Existing reply or false.
+	 * @param mixed $package    Package URL.
+	 * @param mixed $upgrader   WP_Upgrader instance.
+	 * @param mixed $hook_extra Extra context args.
 	 * @return mixed Local verified temp file path, WP_Error, or original $reply.
 	 */
 	public function verify_package_download( $reply, $package, $upgrader, $hook_extra = array() ) {
@@ -199,7 +197,7 @@ final class PluginUpdater {
 		}
 
 		if ( ! SignatureVerifier::is_allowed_url( $package ) ) {
-			return new \WP_Error( 'srm_package_url_blocked', __( 'آدرس دانلود بسته بروزرسانی مجاز نیست.', 'smart-request-manager' ) );
+			return new \WP_Error( 'srm_package_url_blocked', __( 'نشانی بسته به‌روزرسانی مجاز نیست.', 'smart-request-manager' ) );
 		}
 
 		$manifest = self::fetch_manifest( false );
@@ -207,16 +205,18 @@ final class PluginUpdater {
 			return $manifest;
 		}
 
-		// Ensure the package URL matches the exact signed manifest download URL.
 		if ( ! hash_equals( (string) $manifest['download_url'], $package ) ) {
-			return new \WP_Error( 'srm_package_url_mismatch', __( 'آدرس بسته با مانیفست امضاشده مطابقت ندارد.', 'smart-request-manager' ) );
+			return new \WP_Error( 'srm_package_url_mismatch', __( 'نشانی بسته با فهرست امضاشده مطابقت ندارد.', 'smart-request-manager' ) );
 		}
 
 		if ( ! function_exists( 'download_url' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
-		$tmp_file = download_url( $package, 30 );
+		$tmp_file = Interceptor::run_silently(
+			static fn() => download_url( $package, 30 )
+		);
+
 		if ( is_wp_error( $tmp_file ) ) {
 			return $tmp_file;
 		}
@@ -294,7 +294,7 @@ final class PluginUpdater {
 	}
 
 	/**
-	 * Fetches and caches update.json from GitHub Releases (no API rate limits).
+	 * Fetches and caches update.json from GitHub Releases silently.
 	 *
 	 * @return array<string, mixed>|\WP_Error
 	 */
@@ -308,24 +308,26 @@ final class PluginUpdater {
 				if ( isset( $cache['manifest'] ) && is_array( $cache['manifest'] ) ) {
 					return $cache['manifest'];
 				}
-				return new \WP_Error( 'srm_update_backoff', (string) ( $cache['last_error'] ?? __( 'خطای موقت در بررسی آپدیت.', 'smart-request-manager' ) ) );
+				return new \WP_Error( 'srm_update_backoff', (string) ( $cache['last_error'] ?? __( 'خطای موقت در بررسی به‌روزرسانی.', 'smart-request-manager' ) ) );
 			}
 		}
 
 		if ( ! SignatureVerifier::is_allowed_url( self::UPDATE_URL ) ) {
-			$err = new \WP_Error( 'srm_update_url_blocked', __( 'آدرس بررسی آپدیت مجاز نیست.', 'smart-request-manager' ) );
+			$err = new \WP_Error( 'srm_update_url_blocked', __( 'نشانی بررسی به‌روزرسانی مجاز نیست.', 'smart-request-manager' ) );
 			self::save_cache( $now, null, $err->get_error_message() );
 			return $err;
 		}
 
-		$res = wp_remote_get(
-			self::UPDATE_URL,
-			array(
-				'timeout'             => 5,
-				'redirection'         => 5,
-				'sslverify'           => true,
-				'limit_response_size' => 32768,
-				'headers'             => array( 'Accept' => 'application/json' ),
+		$res = Interceptor::run_silently(
+			static fn() => wp_remote_get(
+				self::UPDATE_URL,
+				array(
+					'timeout'             => 5,
+					'redirection'         => 5,
+					'sslverify'           => true,
+					'limit_response_size' => 32768,
+					'headers'             => array( 'Accept' => 'application/json' ),
+				)
 			)
 		);
 
@@ -337,10 +339,10 @@ final class PluginUpdater {
 		$code = (int) wp_remote_retrieve_response_code( $res );
 		if ( 200 !== $code ) {
 			$msg = 404 === $code
-				? __( 'هنوز هیچ Release منتشرشده‌ای در GitHub یافت نشد.', 'smart-request-manager' )
+				? __( 'نسخه منتشرشده‌ای در گیتهاب یافت نشد.', 'smart-request-manager' )
 				: sprintf(
 					/* translators: %d: HTTP status code. */
-					__( 'بررسی آپدیت ناموفق بود (HTTP %d).', 'smart-request-manager' ),
+					__( 'بررسی به‌روزرسانی ناموفق بود (HTTP %d).', 'smart-request-manager' ),
 					$code
 				);
 			$err = new \WP_Error( 'srm_update_http', $msg );
@@ -359,7 +361,7 @@ final class PluginUpdater {
 			empty( $data['signature'] ) || ! is_string( $data['signature'] ) ||
 			! SignatureVerifier::is_allowed_url( $data['download_url'] )
 		) {
-			$err = new \WP_Error( 'srm_update_invalid', __( 'فایل update.json نامعتبر یا ناسازگار است.', 'smart-request-manager' ) );
+			$err = new \WP_Error( 'srm_update_invalid', __( 'فایل update.json معتبر نیست.', 'smart-request-manager' ) );
 			self::save_cache( $now, $cache['manifest'] ?? null, $err->get_error_message() );
 			return $err;
 		}

@@ -3,8 +3,8 @@
  * Plugin Name:       مدیریت درخواست هوشمند
  * Plugin URI:        https://github.com/AmiiirCom/wp-smart-request-manager
  * Update URI:        https://github.com/AmiiirCom/wp-smart-request-manager
- * Description:       شناسایی، ردیابی دقیق منشأ و علت، و مدیریت هوشمند درخواست‌های خروجی خارجی HTTP در وردپرس با حداقل سربار و بدون ایجاد autoload.
- * Version:           0.3.1
+ * Description:       پایش، ردیابی دقیق منشأ و کنترل هوشمند درخواست‌های خروجی خارجی وردپرس با حداقل سربار و به‌روزرسانی امن.
+ * Version:           0.3.2
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Amir Esmaeili
@@ -14,7 +14,11 @@
  * Text Domain:       smart-request-manager
  * Domain Path:       /languages
  *
- * @package SmartRequestManager
+ * @package           SmartRequestManager
+ * @author            Amir Esmaeili
+ * @copyright         2026-2027 Amir Esmaeili
+ * @license           GPL-2.0-or-later
+ * @link              https://github.com/AmiiirCom/wp-smart-request-manager
  */
 
 declare( strict_types=1 );
@@ -23,8 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SRM_VERSION', '0.3.1' );
-define( 'SRM_DB_VERSION', '1.1.0' );
+define( 'SRM_VERSION', '0.3.2' );
+define( 'SRM_DB_VERSION', '1.2.0' );
 define( 'SRM_FILE', __FILE__ );
 define( 'SRM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SRM_URL', plugin_dir_url( __FILE__ ) );

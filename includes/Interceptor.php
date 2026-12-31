@@ -14,9 +14,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Hooks into WP_Http lifecycle filters with recursion guards and internal-host exclusion.
+ * Hooks into WP_Http lifecycle filters with recursion guards, internal-host exclusion,
+ * and silent bypass for this plugin's own GitHub update and rules-sync requests.
  */
 final class Interceptor {
+
+	/**
+	 * Nesting counter for silencing this plugin's own outbound HTTP requests.
+	 */
+	private static int $paused_depth = 0;
+
+	/**
+	 * URL prefixes belonging strictly to this plugin's own GitHub repository.
+	 *
+	 * @var list<string>
+	 */
+	private const SELF_URL_PREFIXES = array(
+		'https://github.com/amiiircom/wp-smart-request-manager/',
+		'https://raw.githubusercontent.com/amiiircom/wp-smart-request-manager/',
+		'https://api.github.com/repos/amiiircom/wp-smart-request-manager/',
+	);
 
 	private Settings $settings;
 
@@ -45,6 +62,21 @@ final class Interceptor {
 	}
 
 	/**
+	 * Executes a callback while suppressing SRM interception for its HTTP requests.
+	 *
+	 * @param callable $callback Callback performing plugin self-update or rules-sync requests.
+	 * @return mixed
+	 */
+	public static function run_silently( callable $callback ): mixed {
+		self::$paused_depth++;
+		try {
+			return $callback();
+		} finally {
+			self::$paused_depth--;
+		}
+	}
+
+	/**
 	 * Attaches HTTP lifecycle hooks.
 	 */
 	public function register_hooks(): void {
@@ -61,7 +93,11 @@ final class Interceptor {
 	 * @return mixed
 	 */
 	public function on_request_args( $args, $url ) {
-		if ( $this->in_hook || ! is_array( $args ) ) {
+		if ( $this->in_hook || self::$paused_depth > 0 || ! is_array( $args ) ) {
+			return $args;
+		}
+
+		if ( self::is_self_update_url( $url ) ) {
 			return $args;
 		}
 
@@ -113,7 +149,11 @@ final class Interceptor {
 	 * @return mixed
 	 */
 	public function on_pre_request( $preempt, $parsed_args, $url ) {
-		if ( $this->in_hook ) {
+		if ( $this->in_hook || self::$paused_depth > 0 ) {
+			return $preempt;
+		}
+
+		if ( self::is_self_update_url( $url ) ) {
 			return $preempt;
 		}
 
@@ -219,7 +259,11 @@ final class Interceptor {
 	 * @param mixed $url           Target URL.
 	 */
 	public function on_debug( $response, $debug_context, $class, $parsed_args, $url ): void {
-		if ( 'response' !== $debug_context || $this->in_hook ) {
+		if ( 'response' !== $debug_context || $this->in_hook || self::$paused_depth > 0 ) {
+			return;
+		}
+
+		if ( self::is_self_update_url( $url ) ) {
 			return;
 		}
 
@@ -301,6 +345,26 @@ final class Interceptor {
 		} finally {
 			$this->in_hook = false;
 		}
+	}
+
+	/**
+	 * Checks whether the URL belongs to this plugin's own GitHub repository.
+	 *
+	 * @param mixed $url Raw request URL.
+	 */
+	private static function is_self_update_url( $url ): bool {
+		if ( ! is_string( $url ) || '' === $url ) {
+			return false;
+		}
+
+		$lower = strtolower( trim( $url ) );
+		foreach ( self::SELF_URL_PREFIXES as $prefix ) {
+			if ( str_starts_with( $lower, $prefix ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
