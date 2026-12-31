@@ -1,0 +1,11 @@
+{
+    "schema_version": 1,
+    "version": "2026.12.31.193320",
+    "updated_at": "2026-12-31T19:33:20Z",
+    "rules_count": 22,
+    "errors_count": 12,
+    "bytes": 15498,
+    "sha256": "0c52639c643cb89449c6195294e13d8f274629d4900ca64d53eed11f6bf6632e",
+    "signature": "Lp9OkZXBRMZqR4pjPlnEPo+UVSVaK86YOdeLdY+RnUKXl7YmisBx7J/dGbAdHm1sE3lQIyN2APJbOFSL3lJsCQ==",
+    "url": "https://raw.githubusercontent.com/AmiiirCom/wp-smart-request-manager/rules-data/dist/rules.json"
+}
