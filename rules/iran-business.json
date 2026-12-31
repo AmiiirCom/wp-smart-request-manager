@@ -11,9 +11,6 @@
           "sepidar",
           "dasht",
           "hesabfa"
-        ],
-        "sample_contains": [
-          "mahak"
         ]
       },
       "category": "accounting",
@@ -28,6 +25,31 @@
       },
       "desc": {
         "fa": "همگام‌سازی موجودی، قیمت یا سفارش‌ها با نرم‌افزار حسابداری."
+      },
+      "hint": {
+        "fa": "همیشه آزاد نگه دارید تا موجودی کالا و ثبت سفارش در حسابداری دچار اختلاف نشود."
+      }
+    },
+    {
+      "id": "accounting-mahak-url",
+      "priority": 99,
+      "match": {
+        "sample_contains": [
+          "mahak"
+        ]
+      },
+      "category": "accounting",
+      "risk": "critical",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "وب‌سرویس حسابداری محک"
+      },
+      "desc": {
+        "fa": "همگام‌سازی موجودی، قیمت یا سفارش‌ها با نرم‌افزار حسابداری محک."
       },
       "hint": {
         "fa": "همیشه آزاد نگه دارید تا موجودی کالا و ثبت سفارش در حسابداری دچار اختلاف نشود."
