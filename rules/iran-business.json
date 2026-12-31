@@ -2,14 +2,53 @@
   "type": "rules",
   "rules": [
     {
-      "id": "accounting-services",
-      "priority": 100,
+      "id": "ir-accounting-erp",
+      "priority": 110,
+      "match": {
+        "host_suffix": [
+          "mahaksoft.com",
+          "mahak.co",
+          "mahakweb.com",
+          "holoo.co.ir",
+          "holoo.ir",
+          "sepidarsystem.com",
+          "hesabfa.com",
+          "dasht.com",
+          "hamkaransystem.com",
+          "rahkaran.ir",
+          "parmin.ir",
+          "shayan.ir",
+          "chortkeh.ir",
+          "zarinhesab.ir",
+          "kiyan.ir",
+          "didar.me"
+        ]
+      },
+      "category": "accounting",
+      "risk": "critical",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس حسابداری یا انبارداری"
+      },
+      "desc": {
+        "fa": "همگام‌سازی موجودی، قیمت و سفارش‌ها."
+      },
+      "hint": {
+        "fa": "برای دقت موجودی کالا، مجاز بماند."
+      }
+    },
+    {
+      "id": "ir-accounting-keyword",
+      "priority": 80,
       "match": {
         "host_contains": [
           "mahak",
           "holoo",
           "sepidar",
-          "dasht",
           "hesabfa"
         ]
       },
@@ -21,18 +60,18 @@
         "timeout_sec": 0
       },
       "title": {
-        "fa": "وب‌سرویس حسابداری و انبارداری"
+        "fa": "وب‌سرویس حسابداری"
       },
       "desc": {
-        "fa": "همگام‌سازی موجودی، قیمت یا سفارش‌ها با نرم‌افزار حسابداری."
+        "fa": "ارتباط با نرم‌افزار حسابداری یا انبار."
       },
       "hint": {
-        "fa": "همیشه آزاد نگه دارید تا موجودی کالا و ثبت سفارش در حسابداری دچار اختلاف نشود."
+        "fa": "همیشه مجاز بماند."
       }
     },
     {
-      "id": "accounting-mahak-url",
-      "priority": 99,
+      "id": "ir-accounting-mahak-url",
+      "priority": 79,
       "match": {
         "sample_contains": [
           "mahak"
@@ -46,33 +85,36 @@
         "timeout_sec": 0
       },
       "title": {
-        "fa": "وب‌سرویس حسابداری محک"
+        "fa": "حسابداری محک"
       },
       "desc": {
-        "fa": "همگام‌سازی موجودی، قیمت یا سفارش‌ها با نرم‌افزار حسابداری محک."
+        "fa": "همگام‌سازی سفارش و موجودی با محک."
       },
       "hint": {
-        "fa": "همیشه آزاد نگه دارید تا موجودی کالا و ثبت سفارش در حسابداری دچار اختلاف نشود."
+        "fa": "مجاز بماند."
       }
     },
     {
-      "id": "shipping-marketplaces",
-      "priority": 100,
+      "id": "ir-shipping-logistics",
+      "priority": 110,
       "match": {
-        "host_contains": [
-          "tipax",
-          "mahex",
+        "host_suffix": [
           "post.ir",
-          "tapin",
-          "postex",
-          "chapar",
-          "alopeyk",
-          "miare",
+          "tipax.ir",
+          "tipaxco.com",
+          "mahex.com",
+          "tapin.ir",
+          "postex.ir",
+          "chaparnet.com",
+          "alopeyk.com",
+          "miare.ir",
+          "snapp-box.com",
           "snapp.express",
-          "basalam",
-          "torob",
-          "emalls",
-          "digikala"
+          "podro.com",
+          "amadast.com",
+          "barnet.ir",
+          "decapost.ir",
+          "kalaresan.ir"
         ]
       },
       "category": "shipping",
@@ -83,26 +125,197 @@
         "timeout_sec": 0
       },
       "title": {
-        "fa": "سرویس حمل‌ونقل یا مارکت‌پلیس"
+        "fa": "سرویس حمل‌ونقل و پستی"
       },
       "desc": {
-        "fa": "محاسبه هزینه ارسال، ثبت مرسوله، یا همگام‌سازی قیمت/موجودی با پلتفرم فروش."
+        "fa": "محاسبه کرایه، ثبت مرسوله و رهگیری."
       },
       "hint": {
-        "fa": "اگر در فرایند تسویه‌حساب یا بروزرسانی قیمت استفاده می‌شود آزاد نگه دارید."
+        "fa": "در صورت استفاده در تسویه‌حساب، مجاز بماند."
+      }
+    },
+    {
+      "id": "ir-marketplaces",
+      "priority": 108,
+      "match": {
+        "host_suffix": [
+          "torob.com",
+          "emalls.ir",
+          "basalam.com",
+          "digikala.com",
+          "snappmarket.com",
+          "technolife.ir",
+          "divar.ir",
+          "sheypoor.com",
+          "khatoon.ir"
+        ]
+      },
+      "category": "marketplace",
+      "risk": "caution",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "بازارگاه یا موتور مقایسه قیمت"
+      },
+      "desc": {
+        "fa": "همگام‌سازی قیمت، موجودی یا سفارش فروش."
+      },
+      "hint": {
+        "fa": "اگر به آن متصل هستید، مجاز بماند."
+      }
+    },
+    {
+      "id": "ir-maps-geo",
+      "priority": 105,
+      "match": {
+        "host_suffix": [
+          "neshan.org",
+          "balad.ir",
+          "parsimap.ir",
+          "map.ir",
+          "cedarmaps.com"
+        ]
+      },
+      "category": "maps",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "سرویس نقشه و موقعیت‌یابی"
+      },
+      "desc": {
+        "fa": "تبدیل مختصات، آدرس یا محاسبه فاصله."
+      },
+      "hint": {
+        "fa": "در صورت استفاده در فرم تسویه‌حساب، مجاز بماند."
+      }
+    },
+    {
+      "id": "ir-kyc-gov-tax",
+      "priority": 110,
+      "match": {
+        "host_suffix": [
+          "enamad.ir",
+          "samandehi.ir",
+          "finnotech.ir",
+          "tax.gov.ir",
+          "shahkar.ir",
+          "jibit.io",
+          "zibal.io",
+          "samanepayam.ir"
+        ]
+      },
+      "category": "verification",
+      "risk": "critical",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "احراز هویت، نماد یا سامانه مالیاتی"
+      },
+      "desc": {
+        "fa": "تطبیق کد ملی، شبا یا ارسال صورتحساب."
+      },
+      "hint": {
+        "fa": "همیشه مجاز بماند."
+      }
+    },
+    {
+      "id": "ir-currency-crypto-rates",
+      "priority": 95,
+      "match": {
+        "host_suffix": [
+          "navasan.tech",
+          "tgju.org",
+          "nobitex.ir",
+          "wallex.ir",
+          "tetherland.com",
+          "coingecko.com",
+          "binance.com",
+          "openexchangerates.org",
+          "fixer.io",
+          "exchangerate-api.com",
+          "currencyapi.com"
+        ]
+      },
+      "category": "rates",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 4
+      },
+      "title": {
+        "fa": "استعلام نرخ ارز، طلا یا رمزارز"
+      },
+      "desc": {
+        "fa": "دریافت قیمت لحظه‌ای برای قیمت‌گذاری خودکار."
+      },
+      "hint": {
+        "fa": "ترجیحاً با مهلت انتظار محدود کنترل شود."
+      }
+    },
+    {
+      "id": "wp-licensing-marketplaces",
+      "priority": 98,
+      "match": {
+        "host_suffix": [
+          "zhaket.com",
+          "zhakat.ir",
+          "rtl-theme.com",
+          "righttheme.ir",
+          "irantheme.ir",
+          "novintheme.ir",
+          "envato.com",
+          "themeforest.net",
+          "freemius.com",
+          "api.freemius.com",
+          "easydigitaldownloads.com"
+        ]
+      },
+      "category": "license",
+      "risk": "safe",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "مجوز و به‌روزرسانی افزونه یا پوسته"
+      },
+      "desc": {
+        "fa": "استعلام اعتبار مجوز یا دریافت نسخه جدید."
+      },
+      "hint": {
+        "fa": "در صورت کندی، در پیشخوان محدود کنید."
       }
     },
     {
       "id": "messaging-bots",
-      "priority": 90,
+      "priority": 95,
       "match": {
-        "host_contains": [
+        "host_suffix": [
           "api.telegram.org",
           "tapi.bale.ai",
           "eitaayar.ir",
-          "botapi.rubika",
+          "botapi.rubika.ir",
+          "rubika.ir",
+          "splus.ir",
+          "gap.im",
+          "igap.net",
           "hooks.slack.com",
-          "discord.com"
+          "slack.com",
+          "discord.com",
+          "discordapp.com",
+          "pushover.net"
         ]
       },
       "category": "notifications",
@@ -113,13 +326,52 @@
         "timeout_sec": 3
       },
       "title": {
-        "fa": "ربات پیام‌رسان / اعلان سفارش"
+        "fa": "ربات پیام‌رسان"
       },
       "desc": {
-        "fa": "ارسال اعلان‌های سایت یا سفارش به تلگرام، بله، ایتا، اسلک یا دیسکورد."
+        "fa": "ارسال اعلان سفارش یا وضعیت سایت."
       },
       "hint": {
-        "fa": "روی سرورهای بدون دسترسی به تلگرام باعث تایم‌اوت سنگین می‌شود؛ در این صورت تایم‌اوت کوتاه یا مسدود کنید."
+        "fa": "در صورت فیلتر یا کندی، مهلت انتظار کوتاه بدهید."
+      }
+    },
+    {
+      "id": "push-crm-livechat",
+      "priority": 92,
+      "match": {
+        "host_suffix": [
+          "najva.com",
+          "pushpole.com",
+          "onesignal.com",
+          "pusher.com",
+          "goftino.com",
+          "raychat.io",
+          "crisp.chat",
+          "tawk.to",
+          "intercom.io",
+          "zendesk.com",
+          "freshdesk.com",
+          "hubspot.com",
+          "hubapi.com",
+          "payamgostar.com",
+          "sarvcrm.com"
+        ]
+      },
+      "category": "crm",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "چت آنلاین، اعلان یا CRM"
+      },
+      "desc": {
+        "fa": "ارتباط با پشتیبانی، اعلان مرورگر یا مشتری‌مداری."
+      },
+      "hint": {
+        "fa": "با مهلت انتظار محدود یا در صورت عدم نیاز مسدود کنید."
       }
     }
   ]
