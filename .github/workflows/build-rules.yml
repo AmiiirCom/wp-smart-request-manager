@@ -1,0 +1,46 @@
+name: Build & Sign Rules Database
+
+on:
+  push:
+    branches:
+      - rules-data
+    paths:
+      - 'rules/**'
+      - 'scripts/build-rules.php'
+      - '.github/workflows/build-rules.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout rules-data
+        uses: actions/checkout@v4
+        with:
+          ref: rules-data
+
+      - name: Setup PHP 8.2 with sodium
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: json, sodium
+          coverage: none
+
+      - name: Validate, compile, and sign rules
+        env:
+          SRM_SIGNING_PRIVATE_KEY: ${{ secrets.SRM_SIGNING_PRIVATE_KEY }}
+        run: php scripts/build-rules.php
+
+      - name: Commit compiled dist files
+        run: |
+          if [ -n "$(git status --porcelain dist/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist/rules.json dist/rules-manifest.json
+            git commit -m "chore(rules): build & sign rules database [skip ci]"
+            git push origin rules-data
+          else
+            echo "No changes in dist/."
+          fi
