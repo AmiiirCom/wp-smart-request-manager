@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Displays a compact, emoji-free bypass reminder in the WordPress admin bar.
+ * Displays a compact bypass reminder in the WordPress admin bar.
  */
 final class AdminBar {
 
@@ -55,7 +55,7 @@ final class AdminBar {
 			esc_html(
 				sprintf(
 					/* translators: %d: remaining bypass minutes. */
-					__( 'درخواست هوشمند: آزاد موقت (%d دقیقه)', 'smart-request-manager' ),
+					__( 'آزادسازی موقت (%d دقیقه)', 'smart-request-manager' ),
 					$minutes
 				)
 			)

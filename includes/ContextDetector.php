@@ -62,7 +62,6 @@ final class ContextDetector {
 			return 'front_ajax';
 		}
 
-		// WooCommerce custom AJAX endpoint (e.g., ?wc-ajax=checkout).
 		if ( isset( $_GET['wc-ajax'] ) && is_string( $_GET['wc-ajax'] ) && '' !== $_GET['wc-ajax'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return 'front_ajax';
 		}
@@ -76,14 +75,6 @@ final class ContextDetector {
 
 	/**
 	 * Returns a concise, secret-free identifier describing what triggered the current PHP request.
-	 *
-	 * Examples:
-	 * - "ajax:heartbeat"
-	 * - "wc_ajax:checkout"
-	 * - "admin:options-general.php?page=rank-math"
-	 * - "rest:/wp-json/wc/v3/orders"
-	 * - "cron:wp_update_plugins"
-	 * - "front:/shop/"
 	 */
 	public static function detect_trigger( string $hook_name = '' ): string {
 		$context = self::detect();
@@ -142,7 +133,6 @@ final class ContextDetector {
 			return UrlNormalizer::substr( 'admin:' . $screen . $suffix, 135 );
 		}
 
-		// Frontend path only (never includes query string values that may contain user data).
 		$path = '/';
 		if ( isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
 			$parsed = wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -205,33 +195,33 @@ final class ContextDetector {
 	}
 
 	/**
-	 * Returns localized label for a context key (call at init or later).
+	 * Returns localized label for a context key.
 	 */
 	public static function label( string $context ): string {
 		return match ( $context ) {
 			'admin'      => __( 'پیشخوان', 'smart-request-manager' ),
-			'admin_ajax' => __( 'AJAX مدیریت', 'smart-request-manager' ),
-			'frontend'   => __( 'فرانت‌اند', 'smart-request-manager' ),
-			'front_ajax' => __( 'AJAX مشتری', 'smart-request-manager' ),
-			'rest'       => __( 'REST API', 'smart-request-manager' ),
-			'cron'       => __( 'Cron', 'smart-request-manager' ),
-			'cli'        => __( 'WP-CLI', 'smart-request-manager' ),
+			'admin_ajax' => __( 'ای‌جکس پیشخوان', 'smart-request-manager' ),
+			'frontend'   => __( 'نمای سایت', 'smart-request-manager' ),
+			'front_ajax' => __( 'ای‌جکس سایت', 'smart-request-manager' ),
+			'rest'       => __( 'وب‌سرویس REST', 'smart-request-manager' ),
+			'cron'       => __( 'زمان‌بندی‌شده', 'smart-request-manager' ),
+			'cli'        => __( 'خط فرمان', 'smart-request-manager' ),
 			default      => $context,
 		};
 	}
 
 	/**
-	 * Returns localized labels for rule scopes (call at init or later).
+	 * Returns localized labels for rule scopes.
 	 *
 	 * @return array<string, string>
 	 */
 	public static function scope_options(): array {
 		return array(
 			'all'      => __( 'همه بخش‌ها', 'smart-request-manager' ),
-			'admin'    => __( 'فقط پیشخوان و AJAX مدیریت', 'smart-request-manager' ),
-			'frontend' => __( 'فقط فرانت‌اند و AJAX مشتری', 'smart-request-manager' ),
-			'cron'     => __( 'فقط Cron پس‌زمینه', 'smart-request-manager' ),
-			'rest'     => __( 'فقط REST API', 'smart-request-manager' ),
+			'admin'    => __( 'فقط پیشخوان', 'smart-request-manager' ),
+			'frontend' => __( 'فقط نمای سایت', 'smart-request-manager' ),
+			'cron'     => __( 'فقط زمان‌بندی‌شده', 'smart-request-manager' ),
+			'rest'     => __( 'فقط وب‌سرویس REST', 'smart-request-manager' ),
 		);
 	}
 }

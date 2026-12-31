@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Generates contextual explanations, risk levels, and live behavioral warnings.
+ * Generates concise explanations, risk levels, and live behavioral warnings.
  */
 final class HintEngine {
 
@@ -37,48 +37,43 @@ final class HintEngine {
 
 		$result = null;
 
-		// 1. Legacy internal rows created before internal exclusion was enabled.
 		if ( UrlNormalizer::is_internal_host( $host ) ) {
 			$result = array(
 				'rule_id'   => 'legacy-internal',
-				'title'     => __( 'درخواست داخلی قدیمی (دیگر رهگیری نمی‌شود)', 'smart-request-manager' ),
-				'desc'      => __( 'این رکورد مربوط به نسخه قبلی است. درخواست‌های داخلی سایت دیگر توسط افزونه شناسایی یا محدود نمی‌شوند.', 'smart-request-manager' ),
-				'hint'      => __( 'می‌توانید این رکورد را حذف کنید یا از تب تنظیمات، تمام رکوردهای داخلی قدیمی را پاک‌سازی نمایید.', 'smart-request-manager' ),
+				'title'     => __( 'درخواست داخلی قدیمی', 'smart-request-manager' ),
+				'desc'      => __( 'مربوط به پیش از غیرفعال‌شدن پایش داخلی است.', 'smart-request-manager' ),
+				'hint'      => __( 'می‌توانید این مورد را پاک کنید.', 'smart-request-manager' ),
 				'risk'      => 'safe',
 				'recommend' => null,
 			);
-		}
-		// 2. Match against verified remote or bundled JSON rules database.
-		else {
+		} else {
 			$matched = RulesStore::match_rule( $row );
 			if ( null !== $matched ) {
 				$result = $matched;
 			}
 		}
 
-		// 3. Dynamic keyword heuristic fallback for unknown endpoints.
 		if ( null === $result ) {
 			$result = self::explain_by_keywords( $host . ' ' . $path . ' ' . $sample, $comp_slug );
 		}
 
-		// Append live root-cause diagnostic notes & behavioral warnings.
 		$note_status = RulesStore::diagnose_error( $error_code, $last_stat );
 		$warnings    = array();
 
 		if ( $max_per_req >= 3 ) {
 			$warnings[] = sprintf(
 				/* translators: %d: maximum calls in a single PHP request. */
-				__( 'تکرار زیاد (N+1): تا %d بار در یک بارگذاری صفحه صدا زده شده است.', 'smart-request-manager' ),
+				__( 'فراخوانی تکراری: %d بار در یک بارگذاری برگه.', 'smart-request-manager' ),
 				$max_per_req
 			);
 		}
 
 		if ( 0 === $is_blocking ) {
-			$warnings[] = __( 'غیرمسدودکننده (Non-blocking): معمولاً باعث کندی مستقیم لود صفحه نمی‌شود.', 'smart-request-manager' );
+			$warnings[] = __( 'غیرمسدودکننده (اثر ناچیز بر سرعت برگه).', 'smart-request-manager' );
 		} elseif ( $req_timeout >= 15 ) {
 			$warnings[] = sprintf(
 				/* translators: %d: requested timeout seconds. */
-				__( 'تایم‌اوت سنگین: درخواست‌کننده سقف انتظار %d ثانیه تعریف کرده است.', 'smart-request-manager' ),
+				__( 'مهلت انتظار زیاد: %d ثانیه.', 'smart-request-manager' ),
 				$req_timeout
 			);
 		}
@@ -105,7 +100,7 @@ final class HintEngine {
 		return match ( $risk ) {
 			'critical' => __( 'حیاتی', 'smart-request-manager' ),
 			'caution'  => __( 'احتیاط', 'smart-request-manager' ),
-			'safe'     => __( 'کم‌ریسک', 'smart-request-manager' ),
+			'safe'     => __( 'کم‌خطر', 'smart-request-manager' ),
 			default    => __( 'ناشناخته', 'smart-request-manager' ),
 		};
 	}
@@ -124,10 +119,10 @@ final class HintEngine {
 				'title'     => __( 'احتمالاً سرویس مالی یا پرداخت', 'smart-request-manager' ),
 				'desc'      => sprintf(
 					/* translators: %s: component slug. */
-					__( 'درخواست ناشناخته از %s که کلیدواژه‌های مالی یا تراکنش در آدرس آن وجود دارد.', 'smart-request-manager' ),
+					__( 'درخواست از %s با نشانه‌های مالی یا تراکنش.', 'smart-request-manager' ),
 					$source
 				),
-				'hint'      => __( 'پیش از اطمینان کامل از ماهیت آن مسدود نکنید.', 'smart-request-manager' ),
+				'hint'      => __( 'پیش از بررسی کامل مسدود نکنید.', 'smart-request-manager' ),
 				'risk'      => 'critical',
 				'recommend' => null,
 			);
@@ -136,13 +131,13 @@ final class HintEngine {
 		if ( 1 === preg_match( '/(license|licence|update|version|patch|checker|activation)/', $haystack ) ) {
 			return array(
 				'rule_id'   => '',
-				'title'     => __( 'بررسی نسخه یا لایسنس', 'smart-request-manager' ),
+				'title'     => __( 'بررسی نسخه یا مجوز', 'smart-request-manager' ),
 				'desc'      => sprintf(
 					/* translators: %s: component slug. */
-					__( 'درخواست از %s که به نظر می‌رسد برای بررسی به‌روزرسانی یا لایسنس ارسال می‌شود.', 'smart-request-manager' ),
+					__( 'درخواست از %s برای بررسی نسخه یا مجوز استفاده.', 'smart-request-manager' ),
 					$source
 				),
-				'hint'      => __( 'در کارکرد عادی فرانت‌اند نقشی ندارد؛ در صورت کندی قابل محدودسازی در پیشخوان است.', 'smart-request-manager' ),
+				'hint'      => __( 'در صورت کندی، در پیشخوان محدود کنید.', 'smart-request-manager' ),
 				'risk'      => 'safe',
 				'recommend' => null,
 			);
@@ -151,13 +146,13 @@ final class HintEngine {
 		if ( 1 === preg_match( '/(telemetry|tracking|analytics|stats|usage|log|collect|beacon|pixel)/', $haystack ) ) {
 			return array(
 				'rule_id'   => '',
-				'title'     => __( 'آمارگیری یا تله‌متری', 'smart-request-manager' ),
+				'title'     => __( 'آمارگیری یا گزارش مصرف', 'smart-request-manager' ),
 				'desc'      => sprintf(
 					/* translators: %s: component slug. */
-					__( 'درخواست از %s احتمالاً برای ارسال آمار استفاده یا لاگ به سرور سازنده.', 'smart-request-manager' ),
+					__( 'درخواست از %s برای ارسال آمار یا گزارش.', 'smart-request-manager' ),
 					$source
 				),
-				'hint'      => __( 'معمولاً بدون آسیب قابل مسدودسازی است، مگر آنکه به تحلیل مورد نظر نیاز داشته باشید.', 'smart-request-manager' ),
+				'hint'      => __( 'معمولاً مسدودکردن آن بی‌خطر است.', 'smart-request-manager' ),
 				'risk'      => 'safe',
 				'recommend' => null,
 			);
@@ -166,13 +161,13 @@ final class HintEngine {
 		if ( 1 === preg_match( '/(webhook|sync|stock|inventory|order|api\/v)/', $haystack ) ) {
 			return array(
 				'rule_id'   => '',
-				'title'     => __( 'ارتباط API یا همگام‌سازی داده', 'smart-request-manager' ),
+				'title'     => __( 'همگام‌سازی یا وب‌سرویس', 'smart-request-manager' ),
 				'desc'      => sprintf(
 					/* translators: %s: component slug. */
-					__( 'درخواست از %s برای تبادل داده یا همگام‌سازی با سرویس خارجی.', 'smart-request-manager' ),
+					__( 'درخواست از %s برای تبادل داده با سرویس خارجی.', 'smart-request-manager' ),
 					$source
 				),
-				'hint'      => __( 'پیش از مسدودسازی، فایل و علت فراخوانی را بررسی کنید تا سرویس‌های حیاتی قطع نشوند.', 'smart-request-manager' ),
+				'hint'      => __( 'پیش از مسدودسازی، منشأ و کاربرد آن را بررسی کنید.', 'smart-request-manager' ),
 				'risk'      => 'caution',
 				'recommend' => null,
 			);
@@ -180,13 +175,13 @@ final class HintEngine {
 
 		return array(
 			'rule_id'   => '',
-			'title'     => __( 'درخواست خارجی ناشناخته', 'smart-request-manager' ),
+			'title'     => __( 'درخواست ناشناخته', 'smart-request-manager' ),
 			'desc'      => sprintf(
 				/* translators: %s: component slug. */
-				__( 'درخواست ثبت‌شده با منشأ %s نیازمند بررسی مدیر است.', 'smart-request-manager' ),
+				__( 'منشأ ثبت‌شده: %s', 'smart-request-manager' ),
 				$source
 			),
-			'hint'      => __( 'به‌صورت پیش‌فرض آزاد است. ستون‌های منشأ، علت فراخوانی و Stack Trace را بررسی کنید.', 'smart-request-manager' ),
+			'hint'      => __( 'فایل، علت و زنجیره فراخوانی را بررسی کنید.', 'smart-request-manager' ),
 			'risk'      => 'unknown',
 			'recommend' => null,
 		);

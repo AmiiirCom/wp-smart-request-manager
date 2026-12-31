@@ -14,8 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Hooks into WP_Http lifecycle filters with recursion guards, internal-host exclusion,
- * and rich diagnostic telemetry (blocking flag, requested timeout, cURL codes, payload keys, N+1 bursts).
+ * Hooks into WP_Http lifecycle filters with recursion guards and internal-host exclusion.
  */
 final class Interceptor {
 
@@ -26,22 +25,16 @@ final class Interceptor {
 	private bool $in_hook = false;
 
 	/**
-	 * Start timestamps keyed by request URL+method hash (FIFO per key).
-	 *
 	 * @var array<string, list<float>>
 	 */
 	private array $starts = array();
 
 	/**
-	 * Cached srm_should_intercept decisions per request key so filters run only once.
-	 *
 	 * @var array<string, bool>
 	 */
 	private array $decision_cache = array();
 
 	/**
-	 * Counters for skipped http_api_debug callbacks when requests are short-circuited.
-	 *
 	 * @var array<string, int>
 	 */
 	private array $skip_debug = array();
@@ -89,13 +82,11 @@ final class Interceptor {
 			return $args;
 		}
 
-		// Store start timestamp (cap FIFO queue length to prevent stale growth).
 		$this->starts[ $req_key ][] = microtime( true );
 		if ( count( $this->starts[ $req_key ] ) > 20 ) {
 			array_shift( $this->starts[ $req_key ] );
 		}
 
-		// Never extend non-blocking or already-shorter timeouts.
 		if ( ! $this->settings->is_bypass_active( $settings ) && ( $args['blocking'] ?? true ) !== false ) {
 			$matched = $this->repository->find_rule( $endpoint['host'], $endpoint['path'] );
 			if ( null !== $matched && 'timeout' === $matched['rule']['s'] ) {
@@ -151,7 +142,6 @@ final class Interceptor {
 			$matched = $this->repository->find_rule( $endpoint['host'], $endpoint['path'] );
 			$meta    = $this->extract_request_meta( $args );
 
-			// Another filter preempted this request before SRM.
 			if ( false !== $preempt ) {
 				$this->pop_start( $req_key );
 				$this->increment_skip( $req_key );
@@ -171,7 +161,6 @@ final class Interceptor {
 				return $preempt;
 			}
 
-			// Enforce block rule when temporary bypass is inactive.
 			if (
 				null !== $matched &&
 				'block' === $matched['rule']['s'] &&
@@ -206,10 +195,10 @@ final class Interceptor {
 				$message = did_action( 'init' )
 					? sprintf(
 						/* translators: %s: blocked destination hostname. */
-						__( 'درخواست خروجی به %s توسط افزونه مدیریت درخواست هوشمند مسدود شد.', 'smart-request-manager' ),
+						__( 'درخواست به %s مسدود شد.', 'smart-request-manager' ),
 						$endpoint['host']
 					)
-					: sprintf( 'Request to %s was blocked by Smart Request Manager.', $endpoint['host'] );
+					: sprintf( 'Request to %s was blocked.', $endpoint['host'] );
 
 				return new \WP_Error( 'srm_request_blocked', $message );
 			}
@@ -315,8 +304,6 @@ final class Interceptor {
 	}
 
 	/**
-	 * Evaluates srm_should_intercept once per request key to avoid duplicate filter overhead.
-	 *
 	 * @param array<string, mixed> $args HTTP request args.
 	 */
 	private function should_intercept( string $req_key, string $url, array $args ): bool {
@@ -324,23 +311,13 @@ final class Interceptor {
 			return $this->decision_cache[ $req_key ];
 		}
 
-		/**
-		 * Filters whether an outbound external HTTP URL should be intercepted by SRM.
-		 *
-		 * @param bool   $should_intercept True to intercept and track.
-		 * @param string $url              Raw request URL.
-		 * @param array  $args             HTTP request arguments.
-		 */
-		$decision = (bool) apply_filters( 'srm_should_intercept', true, $url, $args );
-
+		$decision                           = (bool) apply_filters( 'srm_should_intercept', true, $url, $args );
 		$this->decision_cache[ $req_key ] = $decision;
 
 		return $decision;
 	}
 
 	/**
-	 * Extracts safe, non-sensitive transport metadata (never stores secrets or raw body values).
-	 *
 	 * @param array<string, mixed> $args Request args.
 	 * @return array<string, mixed>
 	 */
@@ -358,7 +335,6 @@ final class Interceptor {
 			$meta['user_agent'] = UrlNormalizer::substr( $args['user-agent'], 90 );
 		}
 
-		// Record only top-level body keys (or byte size for string payloads), never values!
 		if ( ! empty( $args['body'] ) ) {
 			if ( is_array( $args['body'] ) ) {
 				$keys = array();
@@ -398,8 +374,6 @@ final class Interceptor {
 	}
 
 	/**
-	 * Maps WP_Error messages into compact diagnostic status labels and cURL codes.
-	 *
 	 * @return array{code: string, label: string}
 	 */
 	private function classify_wp_error( string $msg ): array {

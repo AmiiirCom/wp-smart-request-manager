@@ -1,7 +1,6 @@
 <?php
 /**
- * Clean 6-column requests table with native WordPress Screen Options support
- * and one-click JSON rule template export for unknown endpoints.
+ * Clean 6-column requests table with native WordPress Screen Options support.
  *
  * @package SmartRequestManager
  *
@@ -71,17 +70,17 @@ $srm_pagination_base = add_query_arg(
 	<input type="hidden" name="page" value="<?php echo esc_attr( SRM_PAGE_SLUG ); ?>">
 	<input type="hidden" name="srm_tab" value="rules">
 
-	<input type="search" name="srm_q" value="<?php echo esc_attr( $srm_filters['search'] ); ?>" class="srm-filter-search" placeholder="<?php esc_attr_e( 'جستجو: دامنه، مسیر، فایل، هوک، اکشن، خطای cURL...', 'smart-request-manager' ); ?>">
+	<input type="search" name="srm_q" value="<?php echo esc_attr( $srm_filters['search'] ); ?>" class="srm-filter-search" placeholder="<?php esc_attr_e( 'جستجو در دامنه، مسیر، فایل یا قلاب...', 'smart-request-manager' ); ?>">
 
 	<select name="srm_status">
 		<option value=""><?php esc_html_e( 'همه وضعیت‌ها', 'smart-request-manager' ); ?></option>
-		<option value="new" <?php selected( $srm_filters['status'], 'new' ); ?>><?php esc_html_e( 'جدید / بررسی‌نشده', 'smart-request-manager' ); ?></option>
-		<option value="allow" <?php selected( $srm_filters['status'], 'allow' ); ?>><?php esc_html_e( 'آزاد', 'smart-request-manager' ); ?></option>
+		<option value="new" <?php selected( $srm_filters['status'], 'new' ); ?>><?php esc_html_e( 'جدید', 'smart-request-manager' ); ?></option>
+		<option value="allow" <?php selected( $srm_filters['status'], 'allow' ); ?>><?php esc_html_e( 'مجاز', 'smart-request-manager' ); ?></option>
 		<option value="block" <?php selected( $srm_filters['status'], 'block' ); ?>><?php esc_html_e( 'مسدود', 'smart-request-manager' ); ?></option>
-		<option value="timeout" <?php selected( $srm_filters['status'], 'timeout' ); ?>><?php esc_html_e( 'تایم‌اوت محدود', 'smart-request-manager' ); ?></option>
-		<option value="managed" <?php selected( $srm_filters['status'], 'managed' ); ?>><?php esc_html_e( 'مسدود یا تایم‌اوت', 'smart-request-manager' ); ?></option>
+		<option value="timeout" <?php selected( $srm_filters['status'], 'timeout' ); ?>><?php esc_html_e( 'مهلت انتظار محدود', 'smart-request-manager' ); ?></option>
+		<option value="managed" <?php selected( $srm_filters['status'], 'managed' ); ?>><?php esc_html_e( 'محدود یا مسدود', 'smart-request-manager' ); ?></option>
 		<option value="issues" <?php selected( $srm_filters['status'], 'issues' ); ?>><?php esc_html_e( 'کند یا خطادار', 'smart-request-manager' ); ?></option>
-		<option value="burst" <?php selected( $srm_filters['status'], 'burst' ); ?>><?php esc_html_e( 'تکرار زیاد (N+1)', 'smart-request-manager' ); ?></option>
+		<option value="burst" <?php selected( $srm_filters['status'], 'burst' ); ?>><?php esc_html_e( 'فراخوانی تکراری', 'smart-request-manager' ); ?></option>
 		<option value="nonblocking" <?php selected( $srm_filters['status'], 'nonblocking' ); ?>><?php esc_html_e( 'غیرمسدودکننده', 'smart-request-manager' ); ?></option>
 	</select>
 
@@ -95,7 +94,7 @@ $srm_pagination_base = add_query_arg(
 	</select>
 
 	<select name="srm_comp">
-		<option value=""><?php esc_html_e( 'همه منابع (افزونه / پوسته)', 'smart-request-manager' ); ?></option>
+		<option value=""><?php esc_html_e( 'همه منابع', 'smart-request-manager' ); ?></option>
 		<?php foreach ( $srm_components as $srm_comp_row ) : ?>
 			<?php
 			$srm_c_type = (string) $srm_comp_row['component_type'];
@@ -110,30 +109,30 @@ $srm_pagination_base = add_query_arg(
 	</select>
 
 	<select name="srm_ctx">
-		<option value=""><?php esc_html_e( 'همه بخش‌های اجرا', 'smart-request-manager' ); ?></option>
-		<option value="admin_group" <?php selected( $srm_filters['ctx'], 'admin_group' ); ?>><?php esc_html_e( 'پیشخوان / AJAX مدیریت', 'smart-request-manager' ); ?></option>
-		<option value="front_group" <?php selected( $srm_filters['ctx'], 'front_group' ); ?>><?php esc_html_e( 'فرانت‌اند / AJAX مشتری', 'smart-request-manager' ); ?></option>
-		<option value="rest" <?php selected( $srm_filters['ctx'], 'rest' ); ?>><?php esc_html_e( 'REST API', 'smart-request-manager' ); ?></option>
-		<option value="cron" <?php selected( $srm_filters['ctx'], 'cron' ); ?>><?php esc_html_e( 'Cron پس‌زمینه', 'smart-request-manager' ); ?></option>
+		<option value=""><?php esc_html_e( 'همه بخش‌ها', 'smart-request-manager' ); ?></option>
+		<option value="admin_group" <?php selected( $srm_filters['ctx'], 'admin_group' ); ?>><?php esc_html_e( 'پیشخوان', 'smart-request-manager' ); ?></option>
+		<option value="front_group" <?php selected( $srm_filters['ctx'], 'front_group' ); ?>><?php esc_html_e( 'نمای سایت', 'smart-request-manager' ); ?></option>
+		<option value="rest" <?php selected( $srm_filters['ctx'], 'rest' ); ?>><?php esc_html_e( 'وب‌سرویس REST', 'smart-request-manager' ); ?></option>
+		<option value="cron" <?php selected( $srm_filters['ctx'], 'cron' ); ?>><?php esc_html_e( 'زمان‌بندی‌شده', 'smart-request-manager' ); ?></option>
 	</select>
 
 	<select name="srm_risk">
-		<option value=""><?php esc_html_e( 'همه سطوح ریسک', 'smart-request-manager' ); ?></option>
+		<option value=""><?php esc_html_e( 'همه سطوح خطر', 'smart-request-manager' ); ?></option>
 		<option value="critical" <?php selected( $srm_filters['risk'], 'critical' ); ?>><?php esc_html_e( 'حیاتی', 'smart-request-manager' ); ?></option>
 		<option value="caution" <?php selected( $srm_filters['risk'], 'caution' ); ?>><?php esc_html_e( 'احتیاط', 'smart-request-manager' ); ?></option>
-		<option value="safe" <?php selected( $srm_filters['risk'], 'safe' ); ?>><?php esc_html_e( 'کم‌ریسک', 'smart-request-manager' ); ?></option>
+		<option value="safe" <?php selected( $srm_filters['risk'], 'safe' ); ?>><?php esc_html_e( 'کم‌خطر', 'smart-request-manager' ); ?></option>
 		<option value="unknown" <?php selected( $srm_filters['risk'], 'unknown' ); ?>><?php esc_html_e( 'ناشناخته', 'smart-request-manager' ); ?></option>
 	</select>
 
 	<select name="srm_sort">
-		<option value="default" <?php selected( $srm_filters['sort'], 'default' ); ?>><?php esc_html_e( 'مرتب‌سازی: جدیدترین‌ها', 'smart-request-manager' ); ?></option>
-		<option value="slowest_max" <?php selected( $srm_filters['sort'], 'slowest_max' ); ?>><?php esc_html_e( 'کندترین (سقف تأخیر)', 'smart-request-manager' ); ?></option>
+		<option value="default" <?php selected( $srm_filters['sort'], 'default' ); ?>><?php esc_html_e( 'جدیدترین', 'smart-request-manager' ); ?></option>
+		<option value="slowest_max" <?php selected( $srm_filters['sort'], 'slowest_max' ); ?>><?php esc_html_e( 'کندترین (حداکثر)', 'smart-request-manager' ); ?></option>
 		<option value="slowest_avg" <?php selected( $srm_filters['sort'], 'slowest_avg' ); ?>><?php esc_html_e( 'کندترین (میانگین)', 'smart-request-manager' ); ?></option>
 		<option value="hits_desc" <?php selected( $srm_filters['sort'], 'hits_desc' ); ?>><?php esc_html_e( 'پرتکرارترین', 'smart-request-manager' ); ?></option>
-		<option value="burst_desc" <?php selected( $srm_filters['sort'], 'burst_desc' ); ?>><?php esc_html_e( 'بیشترین تکرار در یک صفحه', 'smart-request-manager' ); ?></option>
+		<option value="burst_desc" <?php selected( $srm_filters['sort'], 'burst_desc' ); ?>><?php esc_html_e( 'بیشترین تکرار در صفحه', 'smart-request-manager' ); ?></option>
 		<option value="errors_desc" <?php selected( $srm_filters['sort'], 'errors_desc' ); ?>><?php esc_html_e( 'بیشترین خطا', 'smart-request-manager' ); ?></option>
 		<option value="blocked_desc" <?php selected( $srm_filters['sort'], 'blocked_desc' ); ?>><?php esc_html_e( 'بیشترین مسدودسازی', 'smart-request-manager' ); ?></option>
-		<option value="host_asc" <?php selected( $srm_filters['sort'], 'host_asc' ); ?>><?php esc_html_e( 'نام دامنه (A-Z)', 'smart-request-manager' ); ?></option>
+		<option value="host_asc" <?php selected( $srm_filters['sort'], 'host_asc' ); ?>><?php esc_html_e( 'نام دامنه', 'smart-request-manager' ); ?></option>
 	</select>
 
 	<button type="submit" class="button"><?php esc_html_e( 'اعمال', 'smart-request-manager' ); ?></button>
@@ -153,13 +152,13 @@ $srm_pagination_base = add_query_arg(
 
 	<div class="srm-table-toolbar">
 		<button type="submit" name="srm_task" value="save_rules" class="button button-primary" <?php disabled( array() === $srm_items ); ?>>
-			<?php esc_html_e( 'ذخیره تغییرات این صفحه', 'smart-request-manager' ); ?>
+			<?php esc_html_e( 'ذخیره تغییرات', 'smart-request-manager' ); ?>
 		</button>
 		<span class="srm-table-count">
 			<?php
 			printf(
 				/* translators: 1: displayed items, 2: total items, 3: current page, 4: total pages. */
-				esc_html__( 'نمایش %1$d از %2$d مورد (صفحه %3$d از %4$d)', 'smart-request-manager' ),
+				esc_html__( '%1$d از %2$d مورد (برگه %3$d از %4$d)', 'smart-request-manager' ),
 				count( $srm_items ),
 				(int) $srm_total_items,
 				(int) $srm_paged,
@@ -185,7 +184,7 @@ $srm_pagination_base = add_query_arg(
 				<tr>
 					<td colspan="<?php echo esc_attr( (string) $srm_col_count ); ?>" class="srm-empty-state colspanchange">
 						<span class="dashicons dashicons-search" aria-hidden="true"></span>
-						<p><?php esc_html_e( 'هنوز درخواست خارجی مطابق این فیلتر ثبت نشده است. با مرور پیشخوان یا فرانت‌اند، درخواست‌های خارجی به‌صورت خودکار اینجا ثبت می‌شوند.', 'smart-request-manager' ); ?></p>
+						<p><?php esc_html_e( 'موردی یافت نشد.', 'smart-request-manager' ); ?></p>
 					</td>
 				</tr>
 			<?php else : ?>
@@ -235,14 +234,13 @@ $srm_pagination_base = add_query_arg(
 								'timeout_sec' => 0,
 							),
 							'title'     => array( 'fa' => (string) $srm_hint['title'] ),
-							'desc'      => array( 'fa' => 'توضیح کوتاه درباره کاربرد این سرویس خارجی.' ),
-							'hint'      => array( 'fa' => 'توصیه مدیریتی برای آزاد، محدود یا مسدود کردن این درخواست.' ),
+							'desc'      => array( 'fa' => 'توضیح کوتاه درباره این سرویس.' ),
+							'hint'      => array( 'fa' => 'راهنمای مدیریتی.' ),
 						);
 						$srm_json_tpl = (string) wp_json_encode( $srm_tpl_arr, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 					}
 					?>
 					<tr class="<?php echo ! empty( $srm_row['is_new'] ) ? 'srm-row-new' : ''; ?>">
-						<!-- 1. Endpoint -->
 						<td class="<?php echo esc_attr( $srm_col_class( 'endpoint' ) ); ?>">
 							<div class="srm-endpoint-head">
 								<span class="srm-status-dot srm-dot-<?php echo esc_attr( $srm_status ); ?>" aria-hidden="true"></span>
@@ -260,24 +258,23 @@ $srm_pagination_base = add_query_arg(
 									<span class="srm-pill srm-pill-manual"><?php esc_html_e( 'دستی', 'smart-request-manager' ); ?></span>
 								<?php endif; ?>
 								<?php if ( ! empty( $srm_row['refresh_origin'] ) ) : ?>
-									<span class="srm-pill srm-pill-pending"><?php esc_html_e( 'در انتظار ردیابی', 'smart-request-manager' ); ?></span>
+									<span class="srm-pill srm-pill-pending"><?php esc_html_e( 'در صف بررسی', 'smart-request-manager' ); ?></span>
 								<?php endif; ?>
 								<?php if ( 0 === $srm_is_blocking ) : ?>
-									<span class="srm-pill srm-pill-async"><?php esc_html_e( 'Non-blocking', 'smart-request-manager' ); ?></span>
+									<span class="srm-pill srm-pill-async"><?php esc_html_e( 'غیرمسدودکننده', 'smart-request-manager' ); ?></span>
 								<?php endif; ?>
 								<?php if ( false === $srm_origin['sslverify'] ) : ?>
-									<span class="srm-pill srm-pill-warn"><?php esc_html_e( 'SSL verify off', 'smart-request-manager' ); ?></span>
+									<span class="srm-pill srm-pill-warn"><?php esc_html_e( 'بدون بررسی SSL', 'smart-request-manager' ); ?></span>
 								<?php endif; ?>
 							</div>
 							<?php if ( ! empty( $srm_row['sample_url'] ) ) : ?>
 								<details class="srm-details" data-srm-section="show_sample_url" <?php echo empty( $srm_prefs['show_sample_url'] ) ? 'hidden' : ''; ?>>
-									<summary><?php esc_html_e( 'نمونه نشانی کامل', 'smart-request-manager' ); ?></summary>
+									<summary><?php esc_html_e( 'نشانی نمونه', 'smart-request-manager' ); ?></summary>
 									<code class="srm-sample-url"><?php echo esc_html( (string) $srm_row['sample_url'] ); ?></code>
 								</details>
 							<?php endif; ?>
 						</td>
 
-						<!-- 2. Origin -->
 						<td class="<?php echo esc_attr( $srm_col_class( 'origin' ) ); ?>">
 							<div class="srm-origin-head">
 								<span class="srm-type-badge srm-type-<?php echo esc_attr( $srm_origin['type'] ); ?>">
@@ -303,7 +300,7 @@ $srm_pagination_base = add_query_arg(
 							<?php if ( '' !== $srm_origin['location'] ) : ?>
 								<div class="srm-origin-loc">
 									<code class="srm-loc-code"><?php echo esc_html( $srm_origin['location'] ); ?></code>
-									<button type="button" class="srm-copy-btn" data-srm-copy="<?php echo esc_attr( $srm_origin['location'] ); ?>" title="<?php esc_attr_e( 'کپی مسیر فایل و خط', 'smart-request-manager' ); ?>">
+									<button type="button" class="srm-copy-btn" data-srm-copy="<?php echo esc_attr( $srm_origin['location'] ); ?>">
 										<?php esc_html_e( 'کپی', 'smart-request-manager' ); ?>
 									</button>
 								</div>
@@ -320,7 +317,6 @@ $srm_pagination_base = add_query_arg(
 							<?php endif; ?>
 						</td>
 
-						<!-- 3. Cause & Call Chain -->
 						<td class="<?php echo esc_attr( $srm_col_class( 'cause' ) ); ?>">
 							<?php if ( '' !== $srm_origin['trigger']['value'] ) : ?>
 								<div class="srm-trigger-box">
@@ -349,7 +345,7 @@ $srm_pagination_base = add_query_arg(
 
 							<?php if ( array() !== $srm_origin['hooks'] ) : ?>
 								<div class="srm-hook-chain" data-srm-section="show_hook_chain" <?php echo empty( $srm_prefs['show_hook_chain'] ) ? 'hidden' : ''; ?>>
-									<span class="srm-meta-label"><?php esc_html_e( 'هوک‌ها:', 'smart-request-manager' ); ?></span>
+									<span class="srm-meta-label"><?php esc_html_e( 'قلاب‌ها:', 'smart-request-manager' ); ?></span>
 									<?php foreach ( $srm_origin['hooks'] as $srm_h_idx => $srm_h_name ) : ?>
 										<?php if ( $srm_h_idx > 0 ) : ?><span class="srm-hook-sep" aria-hidden="true">→</span><?php endif; ?>
 										<code class="srm-hook"><?php echo esc_html( $srm_h_name ); ?></code>
@@ -375,7 +371,7 @@ $srm_pagination_base = add_query_arg(
 										<?php
 										printf(
 											/* translators: %d: stack frame count. */
-											esc_html__( 'مسیر کامل فراخوانی (%d فریم)', 'smart-request-manager' ),
+											esc_html__( 'زنجیره فراخوانی (%d گام)', 'smart-request-manager' ),
 											count( $srm_origin['trace'] )
 										);
 										?>
@@ -403,7 +399,6 @@ $srm_pagination_base = add_query_arg(
 							<?php endif; ?>
 						</td>
 
-						<!-- 4. Analysis & Risk -->
 						<td class="<?php echo esc_attr( $srm_col_class( 'analysis' ) ); ?>">
 							<div class="srm-hint-head">
 								<span class="srm-risk srm-risk-<?php echo esc_attr( $srm_hint['risk'] ); ?>">
@@ -429,14 +424,13 @@ $srm_pagination_base = add_query_arg(
 							<?php endif; ?>
 							<?php if ( '' !== $srm_json_tpl ) : ?>
 								<div style="margin-top:6px;">
-									<button type="button" class="srm-copy-btn" data-srm-copy="<?php echo esc_attr( $srm_json_tpl ); ?>" title="<?php esc_attr_e( 'کپی قالب آماده برای افزودن به فایل rules/*.json روی گیتهاب', 'smart-request-manager' ); ?>">
+									<button type="button" class="srm-copy-btn" data-srm-copy="<?php echo esc_attr( $srm_json_tpl ); ?>">
 										<?php esc_html_e( 'کپی الگوی JSON', 'smart-request-manager' ); ?>
 									</button>
 								</div>
 							<?php endif; ?>
 						</td>
 
-						<!-- 5. Stats & Performance -->
 						<td class="<?php echo esc_attr( $srm_col_class( 'stats' ) ); ?> srm-stats-cell">
 							<div class="srm-stat-status">
 								<code class="srm-http-badge <?php echo $srm_is_err ? 'is-err' : ( 'BLOCKED' === $srm_last_st ? 'is-blocked' : '' ); ?>">
@@ -444,12 +438,12 @@ $srm_pagination_base = add_query_arg(
 								</code>
 							</div>
 							<div class="srm-stat-row">
-								<span><?php esc_html_e( 'کل:', 'smart-request-manager' ); ?></span>
+								<span><?php esc_html_e( 'تعداد:', 'smart-request-manager' ); ?></span>
 								<strong><?php echo esc_html( number_format_i18n( $srm_hits ) ); ?></strong>
 							</div>
 							<?php if ( $srm_max_per_req >= 2 ) : ?>
 								<div class="srm-stat-row <?php echo $srm_max_per_req >= 3 ? 'srm-text-danger' : ''; ?>">
-									<span><?php esc_html_e( 'در یک صفحه:', 'smart-request-manager' ); ?></span>
+									<span><?php esc_html_e( 'در یک برگه:', 'smart-request-manager' ); ?></span>
 									<strong><?php echo esc_html( number_format_i18n( $srm_max_per_req ) ); ?>×</strong>
 								</div>
 							<?php endif; ?>
@@ -467,12 +461,12 @@ $srm_pagination_base = add_query_arg(
 							<?php endif; ?>
 							<div class="srm-stat-divider"></div>
 							<div class="srm-stat-time <?php echo $srm_is_slow ? 'srm-text-danger' : ''; ?>">
-								<div><?php printf( esc_html__( 'میانگین: %d ms', 'smart-request-manager' ), $srm_avg_ms ); ?></div>
-								<div><?php printf( esc_html__( 'سقف: %d ms', 'smart-request-manager' ), $srm_max_ms ); ?></div>
+								<div><?php printf( esc_html__( 'میانگین: %d میلی‌ثانیه', 'smart-request-manager' ), $srm_avg_ms ); ?></div>
+								<div><?php printf( esc_html__( 'حداکثر: %d میلی‌ثانیه', 'smart-request-manager' ), $srm_max_ms ); ?></div>
 							</div>
 							<?php if ( $srm_req_timeout > 0 ) : ?>
 								<div class="srm-stat-meta <?php echo $srm_req_timeout >= 15 ? 'srm-text-warning' : ''; ?>">
-									<?php printf( esc_html__( 'تایم‌اوت کد: %d s', 'smart-request-manager' ), $srm_req_timeout ); ?>
+									<?php printf( esc_html__( 'مهلت کد: %d ثانیه', 'smart-request-manager' ), $srm_req_timeout ); ?>
 								</div>
 							<?php endif; ?>
 							<?php if ( $srm_resp_bytes > 0 ) : ?>
@@ -487,13 +481,12 @@ $srm_pagination_base = add_query_arg(
 							<?php endif; ?>
 						</td>
 
-						<!-- 6. Controls -->
 						<td class="<?php echo esc_attr( $srm_col_class( 'controls' ) ); ?>">
 							<div class="srm-controls">
 								<select name="srm_rules[<?php echo esc_attr( $srm_sig ); ?>][status]" class="srm-status-select" data-srm-sig="<?php echo esc_attr( $srm_sig ); ?>">
-									<option value="allow" <?php selected( $srm_status, 'allow' ); ?>><?php esc_html_e( 'آزاد (اجازه عبور)', 'smart-request-manager' ); ?></option>
+									<option value="allow" <?php selected( $srm_status, 'allow' ); ?>><?php esc_html_e( 'مجاز', 'smart-request-manager' ); ?></option>
 									<option value="block" <?php selected( $srm_status, 'block' ); ?>><?php esc_html_e( 'مسدود', 'smart-request-manager' ); ?></option>
-									<option value="timeout" <?php selected( $srm_status, 'timeout' ); ?>><?php esc_html_e( 'تایم‌اوت محدود', 'smart-request-manager' ); ?></option>
+									<option value="timeout" <?php selected( $srm_status, 'timeout' ); ?>><?php esc_html_e( 'مهلت انتظار محدود', 'smart-request-manager' ); ?></option>
 								</select>
 
 								<select name="srm_rules[<?php echo esc_attr( $srm_sig ); ?>][scope]">
@@ -506,20 +499,20 @@ $srm_pagination_base = add_query_arg(
 
 								<div class="srm-timeout-wrap" id="srm-to-<?php echo esc_attr( $srm_sig ); ?>" <?php echo 'timeout' === $srm_status ? '' : 'hidden'; ?>>
 									<label>
-										<span><?php esc_html_e( 'سقف (ثانیه):', 'smart-request-manager' ); ?></span>
+										<span><?php esc_html_e( 'حداکثر (ثانیه):', 'smart-request-manager' ); ?></span>
 										<input type="number" min="1" max="15" name="srm_rules[<?php echo esc_attr( $srm_sig ); ?>][timeout]" value="<?php echo esc_attr( (string) $srm_timeout ); ?>" class="small-text">
 									</label>
 								</div>
 
-								<input type="text" name="srm_rules[<?php echo esc_attr( $srm_sig ); ?>][note]" value="<?php echo esc_attr( (string) $srm_row['note'] ); ?>" placeholder="<?php esc_attr_e( 'یادداشت مدیریتی...', 'smart-request-manager' ); ?>">
+								<input type="text" name="srm_rules[<?php echo esc_attr( $srm_sig ); ?>][note]" value="<?php echo esc_attr( (string) $srm_row['note'] ); ?>" placeholder="<?php esc_attr_e( 'یادداشت...', 'smart-request-manager' ); ?>">
 
 								<div class="srm-row-actions">
 									<?php if ( empty( $srm_row['is_manual'] ) ) : ?>
 										<button type="submit" name="srm_refresh_sig" value="<?php echo esc_attr( $srm_sig ); ?>" class="button-link srm-link-muted">
-											<?php esc_html_e( 'بررسی مجدد علت', 'smart-request-manager' ); ?>
+											<?php esc_html_e( 'بررسی مجدد', 'smart-request-manager' ); ?>
 										</button>
 									<?php endif; ?>
-									<button type="submit" name="srm_delete_sig" value="<?php echo esc_attr( $srm_sig ); ?>" class="button-link-delete" data-srm-confirm="<?php esc_attr_e( 'این رکورد از فهرست حذف شود؟', 'smart-request-manager' ); ?>">
+									<button type="submit" name="srm_delete_sig" value="<?php echo esc_attr( $srm_sig ); ?>" class="button-link-delete" data-srm-confirm="<?php esc_attr_e( 'این مورد حذف شود؟', 'smart-request-manager' ); ?>">
 										<?php esc_html_e( 'حذف', 'smart-request-manager' ); ?>
 									</button>
 								</div>
@@ -535,7 +528,7 @@ $srm_pagination_base = add_query_arg(
 	<?php if ( array() !== $srm_items ) : ?>
 		<div class="srm-table-toolbar srm-table-footer">
 			<button type="submit" name="srm_task" value="save_rules" class="button button-primary">
-				<?php esc_html_e( 'ذخیره تغییرات این صفحه', 'smart-request-manager' ); ?>
+				<?php esc_html_e( 'ذخیره تغییرات', 'smart-request-manager' ); ?>
 			</button>
 			<?php if ( $srm_total_pages > 1 ) : ?>
 				<div class="srm-pagination">

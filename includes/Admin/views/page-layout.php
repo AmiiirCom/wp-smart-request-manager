@@ -21,6 +21,7 @@
  * @var array<string, mixed>  $srm_filters
  * @var array<string, mixed>  $srm_rules_info
  * @var array<string, mixed>  $srm_rules_meta
+ * @var array<string, mixed>  $srm_update_status
  */
 
 declare( strict_types=1 );
@@ -41,17 +42,14 @@ if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 	<header class="srm-header">
 		<div class="srm-header-title">
 			<h1><?php esc_html_e( 'مدیریت درخواست هوشمند', 'smart-request-manager' ); ?></h1>
-			<p class="srm-subtitle">
-				<?php esc_html_e( 'پایش و کنترل فقط درخواست‌های خروجی خارجی HTTP با ردیابی دقیق منشأ، علت و زنجیره هوک‌ها — درخواست‌های داخلی سایت نادیده گرفته می‌شوند.', 'smart-request-manager' ); ?>
-			</p>
 		</div>
 		<div class="srm-header-meta">
 			<span class="srm-db-chip">
 				<span class="dashicons dashicons-database" aria-hidden="true"></span>
 				<?php
 				printf(
-					/* translators: 1: total KB, 2: row count. */
-					esc_html__( 'حجم کل: %1$s KB (%2$d رکورد) — autoload: 0 B', 'smart-request-manager' ),
+					/* translators: 1: total kilobytes, 2: row count. */
+					esc_html__( '%1$s کیلوبایت (%2$d مورد)', 'smart-request-manager' ),
 					esc_html( number_format_i18n( $srm_total_kb, 2 ) ),
 					(int) $srm_metrics['rows']
 				);
@@ -68,19 +66,15 @@ if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 
 	<?php if ( empty( $srm_settings['enabled'] ) ) : ?>
 		<div class="notice notice-warning">
-			<p>
-				<strong><?php esc_html_e( 'هشدار:', 'smart-request-manager' ); ?></strong>
-				<?php esc_html_e( 'سوئیچ اصلی افزونه خاموش است؛ در حال حاضر هیچ درخواستی شناسایی یا محدود نمی‌شود.', 'smart-request-manager' ); ?>
-			</p>
+			<p><?php esc_html_e( 'افزونه غیرفعال است.', 'smart-request-manager' ); ?></p>
 		</div>
 	<?php elseif ( $srm_is_bypass ) : ?>
 		<div class="notice notice-info">
 			<p>
-				<strong><?php esc_html_e( 'آزادسازی موقت فعال است:', 'smart-request-manager' ); ?></strong>
 				<?php
 				printf(
 					/* translators: %d: remaining minutes. */
-					esc_html__( 'تا حدود %d دقیقه دیگر تمام درخواست‌ها بدون مسدودسازی یا محدودیت تایم‌اوت اجرا می‌شوند.', 'smart-request-manager' ),
+					esc_html__( 'آزادسازی موقت فعال است (%d دقیقه باقی‌مانده).', 'smart-request-manager' ),
 					(int) $srm_left_min
 				);
 				?>
@@ -94,7 +88,7 @@ if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 				<?php
 				printf(
 					/* translators: %d: count of legacy internal rows. */
-					esc_html__( '%d رکورد داخلی قدیمی (از نسخه قبلی) در جدول وجود دارد. افزونه دیگر درخواست‌های داخلی را رهگیری نمی‌کند.', 'smart-request-manager' ),
+					esc_html__( '%d مورد داخلی قدیمی در جدول وجود دارد.', 'smart-request-manager' ),
 					(int) $srm_internal_count
 				);
 				?>
@@ -105,7 +99,7 @@ if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 				<input type="hidden" name="srm_return_url" value="<?php echo esc_url( $srm_current_url ); ?>">
 				<?php wp_nonce_field( 'srm_admin_action', 'srm_nonce' ); ?>
 				<button type="submit" name="srm_task" value="delete_internal" class="button button-small">
-					<?php esc_html_e( 'پاک‌سازی رکوردهای داخلی قدیمی', 'smart-request-manager' ); ?>
+					<?php esc_html_e( 'پاک‌سازی موارد داخلی', 'smart-request-manager' ); ?>
 				</button>
 			</form>
 		</div>
@@ -113,28 +107,25 @@ if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 
 	<?php if ( $srm_kpi['total'] >= $srm_settings['max_entries'] ) : ?>
 		<div class="notice notice-warning">
-			<p>
-				<strong><?php esc_html_e( 'سقف رکوردها تکمیل شده است:', 'smart-request-manager' ); ?></strong>
-				<?php esc_html_e( 'درخواست‌های کاملاً جدید تا زمان حذف چند مورد یا افزایش سقف در تب تنظیمات ثبت نمی‌شوند.', 'smart-request-manager' ); ?>
-			</p>
+			<p><?php esc_html_e( 'سقف مجاز ثبت موارد تکمیل شده است.', 'smart-request-manager' ); ?></p>
 		</div>
 	<?php endif; ?>
 
-	<section class="srm-kpis" data-srm-section="show_kpis" <?php echo empty( $srm_prefs['show_kpis'] ) ? 'hidden' : ''; ?> aria-label="<?php esc_attr_e( 'خلاصه وضعیت درخواست‌ها', 'smart-request-manager' ); ?>">
+	<section class="srm-kpis" data-srm-section="show_kpis" <?php echo empty( $srm_prefs['show_kpis'] ) ? 'hidden' : ''; ?> aria-label="<?php esc_attr_e( 'خلاصه وضعیت', 'smart-request-manager' ); ?>">
 		<a href="<?php echo esc_url( add_query_arg( 'srm_tab', 'rules', $srm_base_url ) ); ?>" class="srm-kpi srm-kpi-total <?php echo ( 'rules' === $srm_tab && '' === $srm_active_status ) ? 'is-active' : ''; ?>">
-			<span class="srm-kpi-label"><?php esc_html_e( 'کل خارجی‌ها', 'smart-request-manager' ); ?></span>
+			<span class="srm-kpi-label"><?php esc_html_e( 'کل درخواست‌ها', 'smart-request-manager' ); ?></span>
 			<strong class="srm-kpi-value"><?php echo esc_html( number_format_i18n( $srm_kpi['total'] ) ); ?></strong>
 		</a>
 		<a href="<?php echo esc_url( add_query_arg( array( 'srm_tab' => 'rules', 'srm_status' => 'new' ), $srm_base_url ) ); ?>" class="srm-kpi srm-kpi-new <?php echo 'new' === $srm_active_status ? 'is-active' : ''; ?>">
-			<span class="srm-kpi-label"><?php esc_html_e( 'جدید / بررسی‌نشده', 'smart-request-manager' ); ?></span>
+			<span class="srm-kpi-label"><?php esc_html_e( 'جدید', 'smart-request-manager' ); ?></span>
 			<strong class="srm-kpi-value"><?php echo esc_html( number_format_i18n( $srm_kpi['new'] ) ); ?></strong>
 		</a>
 		<a href="<?php echo esc_url( add_query_arg( array( 'srm_tab' => 'rules', 'srm_status' => 'allow' ), $srm_base_url ) ); ?>" class="srm-kpi srm-kpi-allow <?php echo 'allow' === $srm_active_status ? 'is-active' : ''; ?>">
-			<span class="srm-kpi-label"><?php esc_html_e( 'آزاد', 'smart-request-manager' ); ?></span>
+			<span class="srm-kpi-label"><?php esc_html_e( 'مجاز', 'smart-request-manager' ); ?></span>
 			<strong class="srm-kpi-value"><?php echo esc_html( number_format_i18n( $srm_kpi['allow'] ) ); ?></strong>
 		</a>
 		<a href="<?php echo esc_url( add_query_arg( array( 'srm_tab' => 'rules', 'srm_status' => 'managed' ), $srm_base_url ) ); ?>" class="srm-kpi srm-kpi-block <?php echo 'managed' === $srm_active_status ? 'is-active' : ''; ?>">
-			<span class="srm-kpi-label"><?php esc_html_e( 'مسدود / تایم‌اوت', 'smart-request-manager' ); ?></span>
+			<span class="srm-kpi-label"><?php esc_html_e( 'محدود / مسدود', 'smart-request-manager' ); ?></span>
 			<strong class="srm-kpi-value"><?php echo esc_html( number_format_i18n( $srm_kpi['blocked'] + $srm_kpi['timeout'] ) ); ?></strong>
 		</a>
 		<a href="<?php echo esc_url( add_query_arg( array( 'srm_tab' => 'rules', 'srm_status' => 'issues' ), $srm_base_url ) ); ?>" class="srm-kpi srm-kpi-issue <?php echo 'issues' === $srm_active_status ? 'is-active' : ''; ?>">
@@ -142,7 +133,7 @@ if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 			<strong class="srm-kpi-value"><?php echo esc_html( number_format_i18n( $srm_kpi['issues'] ) ); ?></strong>
 		</a>
 		<a href="<?php echo esc_url( add_query_arg( array( 'srm_tab' => 'rules', 'srm_status' => 'burst' ), $srm_base_url ) ); ?>" class="srm-kpi srm-kpi-burst <?php echo 'burst' === $srm_active_status ? 'is-active' : ''; ?>">
-			<span class="srm-kpi-label"><?php esc_html_e( 'تکرار زیاد (N+1)', 'smart-request-manager' ); ?></span>
+			<span class="srm-kpi-label"><?php esc_html_e( 'فراخوانی تکراری', 'smart-request-manager' ); ?></span>
 			<strong class="srm-kpi-value"><?php echo esc_html( number_format_i18n( $srm_kpi['burst'] ) ); ?></strong>
 		</a>
 	</section>
@@ -156,51 +147,48 @@ if ( ! empty( $srm_prefs['compact_mode'] ) ) {
 		<div class="srm-quickbar-group">
 			<span class="srm-quickbar-label"><?php esc_html_e( 'اقدامات سریع:', 'smart-request-manager' ); ?></span>
 			<button type="submit" name="srm_task" value="bypass_30" class="button">
-				<?php esc_html_e( 'آزادسازی موقت ۳۰ دقیقه', 'smart-request-manager' ); ?>
+				<?php esc_html_e( 'آزادسازی ۳۰ دقیقه', 'smart-request-manager' ); ?>
 			</button>
 			<button type="submit" name="srm_task" value="bypass_60" class="button">
-				<?php esc_html_e( 'آزادسازی موقت ۱ ساعت', 'smart-request-manager' ); ?>
+				<?php esc_html_e( 'آزادسازی ۱ ساعت', 'smart-request-manager' ); ?>
 			</button>
 			<?php if ( $srm_is_bypass ) : ?>
 				<button type="submit" name="srm_task" value="bypass_off" class="button button-secondary">
-					<?php esc_html_e( 'لغو آزادسازی موقت', 'smart-request-manager' ); ?>
+					<?php esc_html_e( 'لغو آزادسازی', 'smart-request-manager' ); ?>
 				</button>
 			<?php endif; ?>
 		</div>
 
-		<div class="srm-quickbar-group">
-			<span class="srm-screen-hint">
-				<?php esc_html_e( 'برای تنظیم ستون‌ها، امکانات و تعداد ردیف، دکمه «تنظیمات صفحه» در بالای همین صفحه را باز کنید.', 'smart-request-manager' ); ?>
-			</span>
-			<?php if ( $srm_kpi['new'] > 0 ) : ?>
+		<?php if ( $srm_kpi['new'] > 0 ) : ?>
+			<div class="srm-quickbar-group">
 				<button type="submit" name="srm_task" value="mark_all_seen" class="button">
 					<?php
 					printf(
 						/* translators: %d: count of new items. */
-						esc_html__( 'بررسی‌شدن همه جدیدها (%d)', 'smart-request-manager' ),
+						esc_html__( 'تأیید همه جدیدها (%d)', 'smart-request-manager' ),
 						(int) $srm_kpi['new']
 					);
 					?>
 				</button>
-			<?php endif; ?>
-		</div>
+			</div>
+		<?php endif; ?>
 	</form>
 
-	<nav class="nav-tab-wrapper srm-tabs" aria-label="<?php esc_attr_e( 'بخش‌های مدیریت درخواست هوشمند', 'smart-request-manager' ); ?>">
+	<nav class="nav-tab-wrapper srm-tabs" aria-label="<?php esc_attr_e( 'بخش‌های افزونه', 'smart-request-manager' ); ?>">
 		<a href="<?php echo esc_url( add_query_arg( 'srm_tab', 'rules', $srm_base_url ) ); ?>" class="nav-tab <?php echo 'rules' === $srm_tab ? 'nav-tab-active' : ''; ?>">
 			<?php
 			printf(
 				/* translators: %d: total recorded endpoints. */
-				esc_html__( 'فهرست درخواست‌ها (%d)', 'smart-request-manager' ),
+				esc_html__( 'درخواست‌ها (%d)', 'smart-request-manager' ),
 				(int) $srm_kpi['total']
 			);
 			?>
 		</a>
 		<a href="<?php echo esc_url( add_query_arg( 'srm_tab', 'manual', $srm_base_url ) ); ?>" class="nav-tab <?php echo 'manual' === $srm_tab ? 'nav-tab-active' : ''; ?>">
-			<?php esc_html_e( 'افزودن قانون دستی', 'smart-request-manager' ); ?>
+			<?php esc_html_e( 'قانون دستی', 'smart-request-manager' ); ?>
 		</a>
 		<a href="<?php echo esc_url( add_query_arg( 'srm_tab', 'settings', $srm_base_url ) ); ?>" class="nav-tab <?php echo 'settings' === $srm_tab ? 'nav-tab-active' : ''; ?>">
-			<?php esc_html_e( 'تنظیمات و نگهداری', 'smart-request-manager' ); ?>
+			<?php esc_html_e( 'تنظیمات', 'smart-request-manager' ); ?>
 		</a>
 	</nav>
 

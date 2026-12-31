@@ -50,18 +50,18 @@ final class ScreenOptions {
 	}
 
 	/**
-	 * Defines the clean, readable 6-column table structure exposed to Screen Options.
+	 * Defines the table columns exposed to Screen Options.
 	 *
 	 * @return array<string, string>
 	 */
 	public function get_columns(): array {
 		return array(
-			'endpoint' => __( 'مقصد (دامنه و مسیر)', 'smart-request-manager' ),
+			'endpoint' => __( 'مقصد', 'smart-request-manager' ),
 			'origin'   => __( 'منشأ و فایل', 'smart-request-manager' ),
 			'cause'    => __( 'علت و فراخوانی', 'smart-request-manager' ),
-			'analysis' => __( 'تحلیل و ریسک', 'smart-request-manager' ),
+			'analysis' => __( 'تحلیل و خطر', 'smart-request-manager' ),
 			'stats'    => __( 'آمار و کارایی', 'smart-request-manager' ),
-			'controls' => __( 'تصمیم و کنترل', 'smart-request-manager' ),
+			'controls' => __( 'تنظیم و کنترل', 'smart-request-manager' ),
 		);
 	}
 
@@ -77,13 +77,12 @@ final class ScreenOptions {
 		add_screen_option(
 			'per_page',
 			array(
-				'label'   => __( 'تعداد ردیف‌ها در هر صفحه', 'smart-request-manager' ),
+				'label'   => __( 'تعداد ردیف در هر صفحه', 'smart-request-manager' ),
 				'default' => self::DEFAULT_PER_PAGE,
 				'option'  => self::OPTION_PER_PAGE,
 			)
 		);
 
-		// Ensures column checkboxes appear inside the native Screen Options panel.
 		get_column_headers( $screen );
 	}
 
@@ -112,14 +111,14 @@ final class ScreenOptions {
 	 */
 	public static function pref_labels(): array {
 		return array(
-			'show_kpis'       => __( 'کارت‌های خلاصه آمار (KPI)', 'smart-request-manager' ),
-			'show_quickbar'   => __( 'نوار اقدامات سریع (آزادسازی موقت)', 'smart-request-manager' ),
-			'show_filters'    => __( 'نوار جستجو و فیلترها', 'smart-request-manager' ),
+			'show_kpis'       => __( 'کارت‌های خلاصه آمار', 'smart-request-manager' ),
+			'show_quickbar'   => __( 'نوار اقدامات سریع', 'smart-request-manager' ),
+			'show_filters'    => __( 'نوار جستجو و پالایش', 'smart-request-manager' ),
 			'show_sample_url' => __( 'نمونه نشانی کامل', 'smart-request-manager' ),
-			'show_trace'      => __( 'مسیر کامل فراخوانی (Stack Trace)', 'smart-request-manager' ),
-			'show_hook_chain' => __( 'زنجیره هوک‌ها در ستون علت', 'smart-request-manager' ),
-			'show_hints'      => __( 'کادر راهنما و تحلیل تکمیلی', 'smart-request-manager' ),
-			'compact_mode'    => __( 'حالت فشرده ردیف‌ها (چگالی بیشتر)', 'smart-request-manager' ),
+			'show_trace'      => __( 'زنجیره فراخوانی', 'smart-request-manager' ),
+			'show_hook_chain' => __( 'فهرست قلاب‌ها', 'smart-request-manager' ),
+			'show_hints'      => __( 'کادر راهنما', 'smart-request-manager' ),
+			'compact_mode'    => __( 'نمای فشرده', 'smart-request-manager' ),
 		);
 	}
 
@@ -187,7 +186,7 @@ final class ScreenOptions {
 		ob_start();
 		?>
 		<fieldset class="srm-screen-prefs">
-			<legend><?php esc_html_e( 'امکانات و بخش‌های نمایشی', 'smart-request-manager' ); ?></legend>
+			<legend><?php esc_html_e( 'بخش‌های نمایشی', 'smart-request-manager' ); ?></legend>
 			<input type="hidden" name="srm_screen_prefs_present" value="1">
 			<div class="srm-screen-prefs-grid">
 				<?php foreach ( $labels as $key => $label ) : ?>
@@ -219,7 +218,6 @@ final class ScreenOptions {
 	public function save_per_page_and_prefs( $status, string $option, $value ): int {
 		$clean_per_page = max( 5, min( 200, (int) $value ) );
 
-		// Save custom feature checkboxes submitted in the same nonce-verified Screen Options form.
 		if (
 			isset( $_POST['srm_screen_prefs_present'], $_POST['screenoptionnonce'] ) &&
 			wp_verify_nonce( sanitize_text_field( (string) wp_unslash( $_POST['screenoptionnonce'] ) ), 'screen-options-nonce' )

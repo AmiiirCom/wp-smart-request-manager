@@ -19,22 +19,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class OriginPresenter {
 
 	/**
-	 * Cached plugin info mapped by directory or single-file slug.
-	 *
 	 * @var array<string, array{name: string, version: string}>|null
 	 */
 	private ?array $plugins_map = null;
 
 	/**
-	 * Cached MU-plugin info mapped by filename/directory slug.
-	 *
 	 * @var array<string, array{name: string, version: string}>|null
 	 */
 	private ?array $mu_plugins_map = null;
 
 	/**
-	 * Cached theme info keyed by stylesheet/template slug.
-	 *
 	 * @var array<string, array{name: string, version: string}>
 	 */
 	private array $themes_cache = array();
@@ -47,12 +41,12 @@ final class OriginPresenter {
 	public static function type_options(): array {
 		return array(
 			'plugin'       => __( 'افزونه', 'smart-request-manager' ),
-			'mu_plugin'    => __( 'MU-Plugin', 'smart-request-manager' ),
+			'mu_plugin'    => __( 'افزونه الزامی', 'smart-request-manager' ),
 			'child_theme'  => __( 'پوسته فرزند', 'smart-request-manager' ),
 			'parent_theme' => __( 'پوسته مادر', 'smart-request-manager' ),
 			'core'         => __( 'هسته وردپرس', 'smart-request-manager' ),
-			'snippet'      => __( 'اسنیپت / eval', 'smart-request-manager' ),
-			'dropin'       => __( 'Drop-in', 'smart-request-manager' ),
+			'snippet'      => __( 'قطعه کد', 'smart-request-manager' ),
+			'dropin'       => __( 'فایل جانشین', 'smart-request-manager' ),
 			'custom'       => __( 'کد سفارشی', 'smart-request-manager' ),
 			'manual'       => __( 'تعریف دستی', 'smart-request-manager' ),
 			'unknown'      => __( 'نامشخص', 'smart-request-manager' ),
@@ -122,7 +116,6 @@ final class OriginPresenter {
 			);
 		}
 
-		// Compare type + slug directly to highlight indirect callers accurately.
 		$via_label = '';
 		if ( isset( $meta['direct_diff'] ) && is_array( $meta['direct_diff'] ) ) {
 			$d_type    = (string) ( $meta['direct_diff']['t'] ?? 'core' );
@@ -139,7 +132,7 @@ final class OriginPresenter {
 			if ( $ft !== $type || $fs !== $slug ) {
 				$via_label = sprintf(
 					/* translators: 1: component type label, 2: component name. */
-					__( 'فراخوانی واسط: %1$s (%2$s)', 'smart-request-manager' ),
+					__( 'واسطه: %1$s (%2$s)', 'smart-request-manager' ),
 					self::type_label( $ft ),
 					$this->resolve_name( $ft, $fs )
 				);
@@ -199,7 +192,7 @@ final class OriginPresenter {
 	}
 
 	/**
-	 * Formats a stored trigger_key into a readable Persian badge label and code value.
+	 * Formats a stored trigger_key into a readable Persian badge label and value.
 	 *
 	 * @return array{kind: string, label: string, value: string}
 	 */
@@ -217,13 +210,13 @@ final class OriginPresenter {
 		$value = $parts[1] ?? '';
 
 		$label = match ( $kind ) {
-			'ajax'    => __( 'اکشن AJAX', 'smart-request-manager' ),
-			'wc_ajax' => __( 'WooCommerce AJAX', 'smart-request-manager' ),
-			'admin'   => __( 'صفحه پیشخوان', 'smart-request-manager' ),
+			'ajax'    => __( 'عملیات ای‌جکس', 'smart-request-manager' ),
+			'wc_ajax' => __( 'ای‌جکس ووکامرس', 'smart-request-manager' ),
+			'admin'   => __( 'برگه پیشخوان', 'smart-request-manager' ),
 			'rest'    => __( 'مسیر REST', 'smart-request-manager' ),
-			'cron'    => __( 'رویداد Cron', 'smart-request-manager' ),
-			'front'   => __( 'مسیر سایت', 'smart-request-manager' ),
-			'cli'     => __( 'دستور CLI', 'smart-request-manager' ),
+			'cron'    => __( 'رویداد زمان‌بندی‌شده', 'smart-request-manager' ),
+			'front'   => __( 'نشانی سایت', 'smart-request-manager' ),
+			'cli'     => __( 'دستور خط فرمان', 'smart-request-manager' ),
 			default   => __( 'نقطه اجرا', 'smart-request-manager' ),
 		};
 
@@ -242,8 +235,6 @@ final class OriginPresenter {
 	}
 
 	/**
-	 * Resolves display name and optional version string.
-	 *
 	 * @return array{name: string, version: string}
 	 */
 	private function resolve_info( string $type, string $slug ): array {
@@ -267,7 +258,7 @@ final class OriginPresenter {
 				'version' => '',
 			),
 			'manual'                      => array(
-				'name'    => __( 'تنظیم دستی مدیر', 'smart-request-manager' ),
+				'name'    => __( 'قانون دستی', 'smart-request-manager' ),
 				'version' => '',
 			),
 			'dropin', 'custom'            => array(
@@ -355,32 +346,32 @@ final class OriginPresenter {
 
 	private function get_core_subsystem_label( string $slug ): string {
 		return match ( $slug ) {
-			'updates'      => __( 'هسته وردپرس (به‌روزرسانی‌ها)', 'smart-request-manager' ),
-			'cron'         => __( 'هسته وردپرس (Cron)', 'smart-request-manager' ),
+			'updates'      => __( 'هسته وردپرس (به‌روزرسانی)', 'smart-request-manager' ),
+			'cron'         => __( 'هسته وردپرس (زمان‌بندی)', 'smart-request-manager' ),
 			'site-health'  => __( 'هسته وردپرس (سلامت سایت)', 'smart-request-manager' ),
-			'rest-api'     => __( 'هسته وردپرس (REST API)', 'smart-request-manager' ),
+			'rest-api'     => __( 'هسته وردپرس (REST)', 'smart-request-manager' ),
 			'dashboard'    => __( 'هسته وردپرس (پیشخوان)', 'smart-request-manager' ),
-			'feed'         => __( 'هسته وردپرس (فید RSS)', 'smart-request-manager' ),
-			'oembed'       => __( 'هسته وردپرس (oEmbed)', 'smart-request-manager' ),
-			'plugins'      => __( 'هسته وردپرس (بخش افزونه‌ها)', 'smart-request-manager' ),
-			'themes'       => __( 'هسته وردپرس (بخش پوسته‌ها)', 'smart-request-manager' ),
+			'feed'         => __( 'هسته وردپرس (خوراک)', 'smart-request-manager' ),
+			'oembed'       => __( 'هسته وردپرس (جاسازی)', 'smart-request-manager' ),
+			'plugins'      => __( 'هسته وردپرس (افزونه‌ها)', 'smart-request-manager' ),
+			'themes'       => __( 'هسته وردپرس (پوسته‌ها)', 'smart-request-manager' ),
 			'translations' => __( 'هسته وردپرس (ترجمه‌ها)', 'smart-request-manager' ),
 			'block-editor' => __( 'هسته وردپرس (ویرایشگر بلوک)', 'smart-request-manager' ),
 			'ai'           => __( 'هسته وردپرس (هوش مصنوعی)', 'smart-request-manager' ),
-			'http'         => __( 'هسته وردپرس (کلاینت HTTP)', 'smart-request-manager' ),
+			'http'         => __( 'هسته وردپرس (ارتباط HTTP)', 'smart-request-manager' ),
 			default        => __( 'هسته وردپرس', 'smart-request-manager' ),
 		};
 	}
 
 	private function get_snippet_host_label( string $slug ): string {
 		return match ( $slug ) {
-			'wpcode'          => __( 'اسنیپت WPCode', 'smart-request-manager' ),
-			'code-snippets'   => __( 'اسنیپت Code Snippets', 'smart-request-manager' ),
-			'fluent-snippets' => __( 'اسنیپت FluentSnippets', 'smart-request-manager' ),
-			'woody-snippets'  => __( 'اسنیپت Woody', 'smart-request-manager' ),
-			'xyz-php-code'    => __( 'اسنیپت XYZ PHP Code', 'smart-request-manager' ),
+			'wpcode'          => __( 'قطعه کد WPCode', 'smart-request-manager' ),
+			'code-snippets'   => __( 'قطعه کد Code Snippets', 'smart-request-manager' ),
+			'fluent-snippets' => __( 'قطعه کد FluentSnippets', 'smart-request-manager' ),
+			'woody-snippets'  => __( 'قطعه کد Woody', 'smart-request-manager' ),
+			'xyz-php-code'    => __( 'قطعه کد XYZ PHP Code', 'smart-request-manager' ),
 			'elementor-code'  => __( 'کد سفارشی Elementor', 'smart-request-manager' ),
-			default           => __( 'کد پویا (eval)', 'smart-request-manager' ),
+			default           => __( 'کد پویا', 'smart-request-manager' ),
 		};
 	}
 }

@@ -53,7 +53,6 @@ final class AdminController {
 	public function register_menu(): void {
 		$title = __( 'مدیریت درخواست هوشمند', 'smart-request-manager' );
 
-		// Guard against manual plugin upgrades before admin_init runs Schema::install().
 		if ( Schema::is_current() ) {
 			$summary = $this->repository->get_summary();
 			if ( $summary['new'] > 0 ) {
@@ -116,7 +115,7 @@ final class AdminController {
 	 */
 	public function handle_post(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'شما دسترسی لازم برای انجام این عملیات را ندارید.', 'smart-request-manager' ) );
+			wp_die( esc_html__( 'دسترسی غیرمجاز.', 'smart-request-manager' ) );
 		}
 
 		check_admin_referer( 'srm_admin_action', 'srm_nonce' );
@@ -129,7 +128,6 @@ final class AdminController {
 			$tab = 'rules';
 		}
 
-		// Single-row actions bypass the task switch.
 		if ( ! empty( $_POST['srm_delete_sig'] ) ) {
 			$sig = sanitize_key( (string) wp_unslash( $_POST['srm_delete_sig'] ) );
 			if ( 32 === strlen( $sig ) ) {
@@ -270,7 +268,7 @@ final class AdminController {
 	 */
 	public function render_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.', 'smart-request-manager' ) );
+			wp_die( esc_html__( 'دسترسی غیرمجاز.', 'smart-request-manager' ) );
 		}
 
 		$srm_settings       = $this->settings->get( true );
@@ -418,26 +416,26 @@ final class AdminController {
 	 */
 	private function notice_messages(): array {
 		return array(
-			'rules_saved'             => __( 'تغییرات قوانین با موفقیت ذخیره شد.', 'smart-request-manager' ),
+			'rules_saved'             => __( 'تغییرات ذخیره شد.', 'smart-request-manager' ),
 			'manual_added'            => __( 'قانون دستی ثبت شد.', 'smart-request-manager' ),
-			'invalid_host'            => __( 'دامنه یا نشانی IP واردشده معتبر نیست.', 'smart-request-manager' ),
-			'internal_host'           => __( 'درخواست‌های داخلی سایت (دامنه خود سایت، localhost یا IP محلی) توسط افزونه نادیده گرفته می‌شوند و امکان ثبت قانون برای آن‌ها وجود ندارد.', 'smart-request-manager' ),
-			'deleted'                 => __( 'رکورد از فهرست حذف شد (در صورت فراخوانی مجدد دوباره ثبت خواهد شد).', 'smart-request-manager' ),
-			'origin_queued'           => __( 'این درخواست برای بررسی مجدد منشأ و علت علامت‌گذاری شد. با اجرای بعدی آن، اطلاعات به‌روزرسانی می‌شود.', 'smart-request-manager' ),
-			'all_origins_queued'      => __( 'تمام درخواست‌های غیر دستی برای ردیابی پیشرفته مجدد (علت، زنجیره هوک و Stack Trace) صف‌بندی شدند.', 'smart-request-manager' ),
-			'internal_cleaned'        => __( 'رکوردهای داخلی قدیمی با موفقیت پاک‌سازی شدند.', 'smart-request-manager' ),
-			'marked_seen'             => __( 'تمام درخواست‌های جدید به‌عنوان بررسی‌شده علامت خوردند.', 'smart-request-manager' ),
-			'bypass_on'               => __( 'آزادسازی موقت فعال شد. تا پایان مدت تعیین‌شده همه درخواست‌ها بدون محدودیت عبور می‌کنند.', 'smart-request-manager' ),
-			'bypass_off'              => __( 'آزادسازی موقت لغو شد و قوانین دوباره اعمال می‌شوند.', 'smart-request-manager' ),
-			'settings_saved'          => __( 'تنظیمات افزونه ذخیره شد.', 'smart-request-manager' ),
-			'rules_updated'           => __( 'دیتابیس تحلیل و شناسایی با موفقیت به آخرین نسخه امضاشده بروزرسانی شد.', 'smart-request-manager' ),
-			'rules_up_to_date'        => __( 'دیتابیس تحلیل و شناسایی در حال حاضر کاملاً به‌روز است.', 'smart-request-manager' ),
-			'rules_update_failed'     => __( 'بروزرسانی دیتابیس تحلیل ناموفق بود؛ جزئیات خطا در تب تنظیمات نمایش داده شده است.', 'smart-request-manager' ),
-			'plugin_update_available' => __( 'بروزرسانی جدیدی برای افزونه موجود است. می‌توانید از صفحه افزونه‌های وردپرس آن را نصب کنید.', 'smart-request-manager' ),
-			'plugin_up_to_date'       => __( 'افزونه در حال حاضر به‌روز است.', 'smart-request-manager' ),
-			'plugin_update_failed'    => __( 'بررسی بروزرسانی افزونه ناموفق بود؛ جزئیات خطا در تب تنظیمات نمایش داده شده است.', 'smart-request-manager' ),
-			'stats_reset'             => __( 'آمار تعداد و زمان پاسخ بازنشانی شد. قوانین و اطلاعات منشأ حفظ شدند.', 'smart-request-manager' ),
-			'registry_cleared'        => __( 'تمام رکوردهای ثبت‌شده پاک‌سازی شدند.', 'smart-request-manager' ),
+			'invalid_host'            => __( 'دامنه یا نشانی IP نامعتبر است.', 'smart-request-manager' ),
+			'internal_host'           => __( 'دامنه داخلی پذیرفته نمی‌شود.', 'smart-request-manager' ),
+			'deleted'                 => __( 'حذف شد.', 'smart-request-manager' ),
+			'origin_queued'           => __( 'برای بررسی مجدد صف‌بندی شد.', 'smart-request-manager' ),
+			'all_origins_queued'      => __( 'همه موارد برای بررسی مجدد صف‌بندی شدند.', 'smart-request-manager' ),
+			'internal_cleaned'        => __( 'موارد داخلی قدیمی پاک‌سازی شدند.', 'smart-request-manager' ),
+			'marked_seen'             => __( 'همه موارد جدید به‌عنوان بررسی‌شده علامت خوردند.', 'smart-request-manager' ),
+			'bypass_on'               => __( 'آزادسازی موقت فعال شد.', 'smart-request-manager' ),
+			'bypass_off'              => __( 'آزادسازی موقت لغو شد.', 'smart-request-manager' ),
+			'settings_saved'          => __( 'تنظیمات ذخیره شد.', 'smart-request-manager' ),
+			'rules_updated'           => __( 'پایگاه داده تحلیل به‌روزرسانی شد.', 'smart-request-manager' ),
+			'rules_up_to_date'        => __( 'پایگاه داده تحلیل به‌روز است.', 'smart-request-manager' ),
+			'rules_update_failed'     => __( 'به‌روزرسانی پایگاه داده تحلیل ناموفق بود.', 'smart-request-manager' ),
+			'plugin_update_available' => __( 'به‌روزرسانی جدید افزونه موجود است.', 'smart-request-manager' ),
+			'plugin_up_to_date'       => __( 'افزونه به‌روز است.', 'smart-request-manager' ),
+			'plugin_update_failed'    => __( 'بررسی به‌روزرسانی افزونه ناموفق بود.', 'smart-request-manager' ),
+			'stats_reset'             => __( 'آمارها بازنشانی شدند.', 'smart-request-manager' ),
+			'registry_cleared'        => __( 'فهرست پاک‌سازی شد.', 'smart-request-manager' ),
 		);
 	}
 }
