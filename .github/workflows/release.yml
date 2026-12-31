@@ -1,0 +1,37 @@
+name: Build & Publish Signed Plugin Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2 with sodium and zip
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: json, sodium, zip
+          coverage: none
+
+      - name: Build clean ZIP, sign with Ed25519, and generate update.json
+        env:
+          SRM_SIGNING_PRIVATE_KEY: ${{ secrets.SRM_SIGNING_PRIVATE_KEY }}
+          SRM_CHANGELOG: ${{ github.event.head_commit.message }}
+        run: php scripts/build-release.php
+
+      - name: Publish GitHub Release with assets
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            build/smart-request-manager.zip
+            build/update.json
