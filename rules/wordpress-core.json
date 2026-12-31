@@ -3,7 +3,7 @@
   "rules": [
     {
       "id": "wp-org-core-version-check",
-      "priority": 120,
+      "priority": 125,
       "match": {
         "host_exact": [
           "api.wordpress.org"
@@ -20,18 +20,18 @@
         "timeout_sec": 3
       },
       "title": {
-        "fa": "بررسی به‌روزرسانی هسته وردپرس"
+        "fa": "بررسی نسخه هسته وردپرس"
       },
       "desc": {
-        "fa": "نسخه وردپرس، PHP و پایگاه‌داده را برای یافتن نسخه جدید هسته بررسی می‌کند."
+        "fa": "استعلام نسخه جدید هسته وردپرس."
       },
       "hint": {
-        "fa": "در صورت کندی می‌توانید موقتاً تایم‌اوت محدود بدهید، اما دوره‌ای برای امنیت آزاد کنید."
+        "fa": "در صورت کندی، مهلت انتظار محدود بدهید."
       }
     },
     {
       "id": "wp-org-plugins-update-check",
-      "priority": 120,
+      "priority": 125,
       "match": {
         "host_exact": [
           "api.wordpress.org"
@@ -51,15 +51,15 @@
         "fa": "بررسی به‌روزرسانی افزونه‌ها"
       },
       "desc": {
-        "fa": "فهرست افزونه‌های نصب‌شده را برای نمایش اعلان نسخه جدید ارسال می‌کند."
+        "fa": "استعلام نسخه جدید افزونه‌های مخزن رسمی."
       },
       "hint": {
-        "fa": "مسدودسازی آن اعلان‌های امنیتی افزونه‌ها را پنهان می‌کند؛ ترجیحاً فقط با تایم‌اوت کنترل شود."
+        "fa": "ترجیحاً با مهلت انتظار محدود کنترل شود."
       }
     },
     {
       "id": "wp-org-plugins-info",
-      "priority": 120,
+      "priority": 125,
       "match": {
         "host_exact": [
           "api.wordpress.org"
@@ -76,18 +76,18 @@
         "timeout_sec": 0
       },
       "title": {
-        "fa": "دریافت جزئیات یک افزونه"
+        "fa": "اطلاعات افزونه"
       },
       "desc": {
-        "fa": "اطلاعات و آیکون افزونه را از مخزن رسمی دریافت می‌کند (افزونه‌های غیرمخزن معمولاً 404 می‌گیرند)."
+        "fa": "دریافت جزئیات و تصویر افزونه از مخزن."
       },
       "hint": {
-        "fa": "در بارگذاری عادی پیشخوان غیرضروری است و در محدوده پیشخوان معمولاً بی‌خطر مسدود می‌شود."
+        "fa": "در پیشخوان قابل مسدودسازی است."
       }
     },
     {
       "id": "wp-org-themes-update-check",
-      "priority": 120,
+      "priority": 125,
       "match": {
         "host_exact": [
           "api.wordpress.org"
@@ -107,15 +107,71 @@
         "fa": "بررسی به‌روزرسانی پوسته‌ها"
       },
       "desc": {
-        "fa": "نسخه جدید پوسته‌های مخزن رسمی وردپرس را بررسی می‌کند."
+        "fa": "استعلام نسخه جدید پوسته‌های مخزن رسمی."
       },
       "hint": {
-        "fa": "در صورت استفاده از پوسته تجاری غیرمخزن معمولاً در پیشخوان روزمره کاربردی ندارد."
+        "fa": "با پوسته تجاری غیرمخزن معمولاً ضروری نیست."
+      }
+    },
+    {
+      "id": "wp-org-themes-info",
+      "priority": 125,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/themes/info"
+        ]
+      },
+      "category": "core-info",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "اطلاعات پوسته"
+      },
+      "desc": {
+        "fa": "دریافت جزئیات پوسته از مخزن رسمی."
+      },
+      "hint": {
+        "fa": "در پیشخوان قابل مسدودسازی است."
+      }
+    },
+    {
+      "id": "wp-org-translations",
+      "priority": 125,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/translations/"
+        ]
+      },
+      "category": "translations",
+      "risk": "safe",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "ترجمه‌های مخزن وردپرس"
+      },
+      "desc": {
+        "fa": "استعلام بسته‌های زبان هسته و افزونه‌ها."
+      },
+      "hint": {
+        "fa": "در صورت کندی قابل محدودسازی است."
       }
     },
     {
       "id": "wp-org-events",
-      "priority": 120,
+      "priority": 125,
       "match": {
         "host_exact": [
           "api.wordpress.org"
@@ -132,13 +188,99 @@
         "timeout_sec": 0
       },
       "title": {
-        "fa": "رویدادها و اخبار پیشخوان وردپرس"
+        "fa": "رویدادها و اخبار وردپرس"
       },
       "desc": {
-        "fa": "برای پر کردن ویجت رویدادها و اخبار در صفحه اصلی پیشخوان فراخوانی می‌شود."
+        "fa": "ابزارک اخبار و رویدادها در پیشخوان."
       },
       "hint": {
-        "fa": "غیرضروری؛ می‌توانید بدون نگرانی در محدوده پیشخوان مسدود کنید."
+        "fa": "غیرضروری؛ در پیشخوان قابل مسدودسازی است."
+      }
+    },
+    {
+      "id": "wp-org-patterns",
+      "priority": 125,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/patterns/"
+        ]
+      },
+      "category": "block-editor",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "فهرست الگوهای بلوک"
+      },
+      "desc": {
+        "fa": "دریافت الگوهای آماده ویرایشگر بلوک."
+      },
+      "hint": {
+        "fa": "اگر از الگوهای آنلاین استفاده نمی‌کنید، مسدود کنید."
+      }
+    },
+    {
+      "id": "wp-org-browse-serve-happy",
+      "priority": 125,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/browse-happy",
+          "/serve-happy"
+        ]
+      },
+      "category": "site-health",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "بررسی نسخه مرورگر و PHP"
+      },
+      "desc": {
+        "fa": "پیام سلامت مرورگر یا نسخه PHP در پیشخوان."
+      },
+      "hint": {
+        "fa": "غیرضروری؛ در پیشخوان قابل مسدودسازی است."
+      }
+    },
+    {
+      "id": "wp-org-stats-secret",
+      "priority": 125,
+      "match": {
+        "host_exact": [
+          "api.wordpress.org"
+        ],
+        "path_contains": [
+          "/stats/",
+          "/secret-key/"
+        ]
+      },
+      "category": "core",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "آمار یا کلیدهای کمکی وردپرس"
+      },
+      "desc": {
+        "fa": "دریافت اطلاعات آماری یا کلید امنیتی نمونه."
+      },
+      "hint": {
+        "fa": "در کارکرد روزمره غیرضروری است."
       }
     },
     {
@@ -157,21 +299,49 @@
         "timeout_sec": 3
       },
       "title": {
-        "fa": "سرویس عمومی مخزن وردپرس"
+        "fa": "مخزن رسمی وردپرس"
       },
       "desc": {
-        "fa": "ارتباط عمومی با api.wordpress.org برای ترجمه، بررسی نسخه یا اطلاعات مخزن."
+        "fa": "ارتباط عمومی با api.wordpress.org."
       },
       "hint": {
-        "fa": "مسیر و منشأ را بررسی کنید؛ در صورت کندی می‌توانید تایم‌اوت محدود تعریف کنید."
+        "fa": "در صورت کندی، مهلت انتظار محدود بدهید."
+      }
+    },
+    {
+      "id": "wp-org-downloads",
+      "priority": 110,
+      "match": {
+        "host_suffix": [
+          "downloads.wordpress.org",
+          "wordpress.org",
+          "w.org"
+        ]
+      },
+      "category": "core",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 5
+      },
+      "title": {
+        "fa": "دانلود و منابع وردپرس"
+      },
+      "desc": {
+        "fa": "دانلود بسته افزونه، پوسته یا ترجمه رسمی."
+      },
+      "hint": {
+        "fa": "هنگام نصب یا به‌روزرسانی باید مجاز باشد."
       }
     },
     {
       "id": "wc-translate-wpcom",
-      "priority": 100,
+      "priority": 108,
       "match": {
-        "host_contains": [
-          "translate.wordpress.com"
+        "host_suffix": [
+          "translate.wordpress.com",
+          "translate.wordpress.org"
         ]
       },
       "category": "translations",
@@ -182,24 +352,55 @@
         "timeout_sec": 2
       },
       "title": {
-        "fa": "بررسی ترجمه خودکار ووکامرس"
+        "fa": "ترجمه خودکار ووکامرس"
       },
       "desc": {
-        "fa": "ووکامرس برای دریافت فایل‌های به‌روز ترجمه به سرور translate.wordpress.com متصل می‌شود."
+        "fa": "دریافت فایل‌های ترجمه به‌روز."
       },
       "hint": {
-        "fa": "روی برخی سرورها کند یا تایم‌اوت می‌شود. می‌توانید در محدوده پیشخوان مسدود یا با تایم‌اوت ۱ تا ۲ ثانیه محدود کنید."
+        "fa": "در پیشخوان قابل محدودسازی یا مسدودسازی است."
+      }
+    },
+    {
+      "id": "github-updates",
+      "priority": 100,
+      "match": {
+        "host_suffix": [
+          "github.com",
+          "api.github.com",
+          "raw.githubusercontent.com",
+          "objects.githubusercontent.com"
+        ]
+      },
+      "category": "updates",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 5
+      },
+      "title": {
+        "fa": "گیتهاب (به‌روزرسانی یا مخزن)"
+      },
+      "desc": {
+        "fa": "بررسی نسخه یا دریافت فایل از گیتهاب."
+      },
+      "hint": {
+        "fa": "برای به‌روزرسانی افزونه‌های گیتهابی مجاز بماند."
       }
     },
     {
       "id": "automattic-gravatar",
-      "priority": 70,
+      "priority": 80,
       "match": {
-        "host_contains": [
-          "jetpack",
+        "host_suffix": [
+          "jetpack.com",
+          "jetpack.wordpress.com",
           "wordpress.com",
           "wp.com",
-          "gravatar"
+          "gravatar.com",
+          "videopress.com",
+          "akismet.com"
         ]
       },
       "category": "external-service",
@@ -210,13 +411,13 @@
         "timeout_sec": 2
       },
       "title": {
-        "fa": "سرویس جانبی Automattic / Gravatar"
+        "fa": "سرویس Automattic و Gravatar"
       },
       "desc": {
-        "fa": "دریافت آواتار، آمار یا سرویس‌های متصل به WordPress.com."
+        "fa": "تصویر نمایه، آمار یا خدمات جانبی وردپرس."
       },
       "hint": {
-        "fa": "معمولاً غیرحیاتی است؛ در صورت ایجاد کندی قابل محدودسازی است."
+        "fa": "در صورت کندی قابل محدودسازی است."
       }
     }
   ]
