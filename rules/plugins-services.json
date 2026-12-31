@@ -2,14 +2,30 @@
   "type": "rules",
   "rules": [
     {
-      "id": "woodmart-xtemos",
-      "priority": 90,
+      "id": "themes-builders-updates",
+      "priority": 98,
       "match": {
-        "host_contains": [
-          "xtemos.com"
+        "host_suffix": [
+          "xtemos.com",
+          "elementor.com",
+          "elementor.cloud",
+          "elegantthemes.com",
+          "bricksbuilder.io",
+          "oxygenbuilder.com",
+          "wpbeaverbuilder.com",
+          "uxthemes.com",
+          "wpastra.com",
+          "brainstormforce.com",
+          "generatepress.com",
+          "kadencewp.com",
+          "theme-fusion.com",
+          "avada.com",
+          "wpbakery.com",
+          "crocoblock.com",
+          "jetformbuilder.com"
         ]
       },
-      "category": "theme-update",
+      "category": "builder-theme",
       "risk": "safe",
       "recommend": {
         "status": "block",
@@ -17,49 +33,70 @@
         "timeout_sec": 0
       },
       "title": {
-        "fa": "سرور پچ و به‌روزرسانی پوسته Woodmart"
+        "fa": "سرور پوسته یا صفحه‌ساز"
       },
       "desc": {
-        "fa": "بررسی پچ‌های رفع اشکال، لایسنس یا نسخه جدید پوسته وودمارت."
+        "fa": "اعلان‌ها، اصلاحیه، مجوز یا کتابخانه قالب."
       },
       "hint": {
-        "fa": "در کارکرد روزمره فروشگاه حیاتی نیست. برای سرعت پیشخوان در محدوده پیشخوان قابل مسدودسازی است."
+        "fa": "فقط هنگام به‌روزرسانی یا استفاده از قالب ابری لازم است."
       }
     },
     {
-      "id": "elementor-cloud",
-      "priority": 90,
+      "id": "woocommerce-ecosystem",
+      "priority": 96,
       "match": {
-        "host_contains": [
-          "elementor.com"
+        "host_suffix": [
+          "woocommerce.com",
+          "woo.com",
+          "woopayments.com",
+          "yithemes.com",
+          "wpdesk.net",
+          "wpovernight.com",
+          "automatewoo.com",
+          "wedevs.com",
+          "getdokan.com"
         ]
       },
-      "category": "plugin-service",
+      "category": "woocommerce",
       "risk": "safe",
       "recommend": {
-        "status": "block",
+        "status": "timeout",
         "scope": "admin",
-        "timeout_sec": 0
+        "timeout_sec": 3
       },
       "title": {
-        "fa": "سرویس اطلاعات و اعلان‌های Elementor"
+        "fa": "اکوسیستم ووکامرس"
       },
       "desc": {
-        "fa": "ارتباط المنتور برای اعلان‌ها، کتابخانه قالب‌های ابری یا وضعیت حساب."
+        "fa": "بررسی اشتراک، مجوز یا اعلان افزونه فروشگاهی."
       },
       "hint": {
-        "fa": "روی نمایش صفحات سایت اثری ندارد. تنها هنگام استفاده از کتابخانه ابری المنتور لازم است آزاد باشد."
+        "fa": "در صورت کندی، در پیشخوان محدود کنید."
       }
     },
     {
-      "id": "caching-optimization",
-      "priority": 90,
+      "id": "caching-cdn-optimization",
+      "priority": 95,
       "match": {
-        "host_contains": [
+        "host_suffix": [
           "perfmatters.io",
           "wp-rocket.me",
           "litespeedtech.com",
-          "quic.cloud"
+          "quic.cloud",
+          "api.cloudflare.com",
+          "bunny.net",
+          "bunnycdn.com",
+          "arvancloud.ir",
+          "arvancloud.com",
+          "flyingpress.com",
+          "nitropack.io",
+          "shortpixel.com",
+          "imagify.io",
+          "wpmudev.com",
+          "ewww.io",
+          "optimole.com",
+          "jsdelivr.net"
         ]
       },
       "category": "optimization",
@@ -67,79 +104,41 @@
       "recommend": {
         "status": "timeout",
         "scope": "admin",
-        "timeout_sec": 3
+        "timeout_sec": 4
       },
       "title": {
-        "fa": "سرویس افزونه بهینه‌سازی یا کش"
+        "fa": "بهینه‌سازی، تصویر یا CDN"
       },
       "desc": {
-        "fa": "اتصال برای بررسی نسخه، لایسنس، Critical CSS یا سرویس بهینه‌سازی تصویر/CDN."
+        "fa": "پاک‌سازی حافظه موقت، فشرده‌سازی تصویر یا سرویس ابری."
       },
       "hint": {
-        "fa": "اگر از سرویس ابری آن (مثل QUIC.cloud یا RUCSS) استفاده می‌کنید آزاد بگذارید؛ در غیر این صورت در پیشخوان محدود کنید."
+        "fa": "در صورت استفاده فعال از سرویس ابری، مجاز بماند."
       }
     },
     {
-      "id": "woocommerce-helper",
-      "priority": 90,
+      "id": "seo-analytics-plugins",
+      "priority": 94,
       "match": {
-        "host_contains": [
-          "woocommerce.com"
-        ]
-      },
-      "category": "plugin-license",
-      "risk": "safe",
-      "recommend": {
-        "status": "block",
-        "scope": "admin",
-        "timeout_sec": 0
-      },
-      "title": {
-        "fa": "سرویس Helper و اشتراک WooCommerce"
-      },
-      "desc": {
-        "fa": "بررسی اشتراک‌ها، افزونه‌های تجاری یا اعلان‌های ووکامرس."
-      },
-      "hint": {
-        "fa": "اگر افزونه تجاری متصل به woocommerce.com ندارید، محدودسازی آن در پیشخوان کم‌ریسک است."
-      }
-    },
-    {
-      "id": "wpcode-library",
-      "priority": 90,
-      "match": {
-        "host_contains": [
-          "wpcode.com"
-        ]
-      },
-      "category": "plugin-service",
-      "risk": "safe",
-      "recommend": {
-        "status": "block",
-        "scope": "admin",
-        "timeout_sec": 0
-      },
-      "title": {
-        "fa": "سرویس و کتابخانه WPCode"
-      },
-      "desc": {
-        "fa": "دریافت کتابخانه اسنیپت‌ها یا اعلان‌های افزونه WPCode."
-      },
-      "hint": {
-        "fa": "اسنیپت‌های ثبت‌شده محلی هستند؛ محدودسازی در پیشخوان معمولاً بی‌خطر است."
-      }
-    },
-    {
-      "id": "seo-plugins-cloud",
-      "priority": 90,
-      "match": {
-        "host_contains": [
+        "host_suffix": [
           "rankmath.com",
           "yoast.com",
-          "yoast.net"
+          "yoast.net",
+          "yoa.st",
+          "aioseo.com",
+          "seopress.org",
+          "sitekit.withgoogle.com",
+          "matomo.org",
+          "clarity.ms",
+          "hotjar.com",
+          "plausible.io",
+          "mc.yandex.ru",
+          "google-analytics.com",
+          "googletagmanager.com",
+          "analytics.google.com"
         ]
       },
-      "category": "seo",
+      "category": "seo-analytics",
       "risk": "caution",
       "recommend": {
         "status": "timeout",
@@ -147,27 +146,210 @@
         "timeout_sec": 3
       },
       "title": {
-        "fa": "سرویس ابری افزونه سئو"
+        "fa": "سئو یا آمار بازدید"
       },
       "desc": {
-        "fa": "اتصال به سرور Rank Math / Yoast برای لایسنس، آنالیتیکس یا امتیازدهی ابری."
+        "fa": "مجوز، تحلیل یا اتصال به گزارش‌های آماری."
       },
       "hint": {
-        "fa": "در صورت عدم استفاده از ابزارهای ابری/اتصال گوگل، می‌توانید تایم‌اوت محدود بدهید."
+        "fa": "در صورت عدم استفاده از ابزار ابری، محدود کنید."
+      }
+    },
+    {
+      "id": "security-backup-plugins",
+      "priority": 96,
+      "match": {
+        "host_suffix": [
+          "wordfence.com",
+          "cleantalk.org",
+          "solidwp.com",
+          "ithemes.com",
+          "sucuri.net",
+          "patchstack.com",
+          "updraftplus.com",
+          "snapcreek.com",
+          "blogvault.net",
+          "malcare.com",
+          "managewp.com",
+          "mainwp.com"
+        ]
+      },
+      "category": "security",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 5
+      },
+      "title": {
+        "fa": "امنیت، پشتیبان‌گیری یا مدیریت سایت"
+      },
+      "desc": {
+        "fa": "پایش آسیب‌پذیری، ضدهرزنامه یا ارسال نسخه پشتیبان."
+      },
+      "hint": {
+        "fa": "در صورت استفاده فعال، مهلت انتظار مناسب بگذارید."
+      }
+    },
+    {
+      "id": "captcha-services",
+      "priority": 102,
+      "match": {
+        "host_suffix": [
+          "hcaptcha.com",
+          "challenges.cloudflare.com",
+          "arcaptcha.co",
+          "arcaptcha.ir",
+          "bibicaptcha.ir"
+        ],
+        "host_contains": [
+          "recaptcha"
+        ]
+      },
+      "category": "captcha",
+      "risk": "critical",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس کپچا"
+      },
+      "desc": {
+        "fa": "تأیید هویت انسانی در فرم‌های ورود و ثبت‌نام."
+      },
+      "hint": {
+        "fa": "مسدودسازی آن ارسال فرم‌ها را متوقف می‌کند."
+      }
+    },
+    {
+      "id": "email-smtp-apis",
+      "priority": 100,
+      "match": {
+        "host_suffix": [
+          "sendgrid.com",
+          "mailgun.net",
+          "mailgun.org",
+          "postmarkapp.com",
+          "brevo.com",
+          "sendinblue.com",
+          "resend.com",
+          "mailchimp.com",
+          "mailpoet.com",
+          "mailerlite.com",
+          "pakat.net",
+          "najva.ir",
+          "sparkpost.com",
+          "elasticemail.com"
+        ],
+        "host_contains": [
+          "email.amazonaws.com"
+        ]
+      },
+      "category": "email",
+      "risk": "critical",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس ارسال ایمیل (SMTP/API)"
+      },
+      "desc": {
+        "fa": "ارسال ایمیل سفارش، بازیابی رمز یا خبرنامه."
+      },
+      "hint": {
+        "fa": "همیشه مجاز بماند."
+      }
+    },
+    {
+      "id": "forms-automation-webhooks",
+      "priority": 92,
+      "match": {
+        "host_suffix": [
+          "gravityforms.com",
+          "gravityhelp.com",
+          "wpforms.com",
+          "fluentcrm.com",
+          "wpmanageninja.com",
+          "zapier.com",
+          "make.com",
+          "integromat.com",
+          "n8n.io",
+          "ifttt.com",
+          "airtable.com",
+          "notion.so"
+        ]
+      },
+      "category": "automation",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 4
+      },
+      "title": {
+        "fa": "فرم‌ساز یا اتوماسیون"
+      },
+      "desc": {
+        "fa": "ارسال داده فرم یا وب‌هوک به سرویس خارجی."
+      },
+      "hint": {
+        "fa": "در صورت اتصال فعال به جریان کاری، مجاز بماند."
+      }
+    },
+    {
+      "id": "snippets-dev-plugins",
+      "priority": 92,
+      "match": {
+        "host_suffix": [
+          "wpcode.com",
+          "codesnippets.pro",
+          "advancedcustomfields.com",
+          "wpengine.com",
+          "wpml.org",
+          "polylang.pro",
+          "weglot.com",
+          "deepl.com"
+        ]
+      },
+      "category": "plugin-service",
+      "risk": "safe",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "خدمات افزونه‌های کاربردی و ترجمه"
+      },
+      "desc": {
+        "fa": "کتابخانه قطعات کد، مجوز یا ترجمه ماشینی."
+      },
+      "hint": {
+        "fa": "قطعات کد محلی هستند؛ در پیشخوان قابل محدودسازی است."
       }
     },
     {
       "id": "ai-providers",
-      "priority": 90,
+      "priority": 95,
       "match": {
-        "host_contains": [
+        "host_suffix": [
           "api.openai.com",
+          "openai.com",
           "api.anthropic.com",
           "generativelanguage.googleapis.com",
           "api.mistral.ai",
           "openrouter.ai",
           "api.deepseek.com",
-          "api.groq.com"
+          "api.groq.com",
+          "api.perplexity.ai",
+          "api.cohere.ai",
+          "huggingface.co",
+          "api.elevenlabs.io",
+          "api.stability.ai"
         ]
       },
       "category": "ai",
@@ -178,55 +360,122 @@
         "timeout_sec": 0
       },
       "title": {
-        "fa": "سرویس هوش مصنوعی (AI API)"
+        "fa": "سرویس هوش مصنوعی"
       },
       "desc": {
-        "fa": "اتصال هسته وردپرس یا افزونه‌ها به ارائه‌دهنده هوش مصنوعی برای تولید محتوا یا پردازش متن."
+        "fa": "تولید یا پردازش متن، تصویر و صدا."
       },
       "hint": {
-        "fa": "در صورت استفاده از قابلیت‌های AI آزاد بگذارید؛ در غیر این صورت می‌توانید محدود کنید."
+        "fa": "در صورت استفاده فعال، مجاز بماند."
       }
     },
     {
-      "id": "security-antispam-captcha",
+      "id": "error-monitoring-telemetry",
       "priority": 90,
       "match": {
-        "host_contains": [
-          "wordfence.com",
-          "akismet.com",
-          "cleantalk.org",
-          "hcaptcha.com",
-          "challenges.cloudflare.com",
-          "recaptcha"
+        "host_suffix": [
+          "sentry.io",
+          "bugsnag.com",
+          "rollbar.com",
+          "datadoghq.com",
+          "newrelic.com",
+          "loggly.com",
+          "mixpanel.com",
+          "segment.io",
+          "amplitude.com"
         ]
       },
-      "category": "security",
-      "risk": "caution",
+      "category": "telemetry",
+      "risk": "safe",
       "recommend": {
-        "status": "allow",
+        "status": "block",
         "scope": "all",
         "timeout_sec": 0
       },
       "title": {
-        "fa": "سرویس امنیت، ضداسپم یا کپچا"
+        "fa": "پایش خطا یا آمار مصرف"
       },
       "desc": {
-        "fa": "اعتبارسنجی فرم‌ها، بررسی IPهای مخرب یا فیلتر هرزنامه."
+        "fa": "ارسال گزارش خطا یا آمار به سرور خارجی."
       },
       "hint": {
-        "fa": "پیش از مسدودسازی مطمئن شوید فرم‌های ورود/ثبت‌نام یا دیدگاه‌ها از کار نمی‌افتند."
+        "fa": "در صورت عدم نیاز به گزارش‌گیری، قابل مسدودسازی است."
+      }
+    },
+    {
+      "id": "ip-lookup-utilities",
+      "priority": 88,
+      "match": {
+        "host_suffix": [
+          "ip-api.com",
+          "ipinfo.io",
+          "ipapi.co",
+          "ipify.org",
+          "geoplugin.net",
+          "maxmind.com",
+          "cloudflare.com"
+        ]
+      },
+      "category": "utility",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 2
+      },
+      "title": {
+        "fa": "تشخیص کشور یا نشانی IP"
+      },
+      "desc": {
+        "fa": "تعیین موقعیت جغرافیایی یا نشانی عمومی."
+      },
+      "hint": {
+        "fa": "در صورت کندی، مهلت انتظار کوتاه بدهید."
+      }
+    },
+    {
+      "id": "media-stock-embeds",
+      "priority": 85,
+      "match": {
+        "host_suffix": [
+          "vimeo.com",
+          "youtube.com",
+          "youtu.be",
+          "soundcloud.com",
+          "spotify.com",
+          "unsplash.com",
+          "pexels.com",
+          "instagram.com",
+          "facebook.com",
+          "graph.facebook.com"
+        ]
+      },
+      "category": "media",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "رسانه، تصویر یا شبکه اجتماعی"
+      },
+      "desc": {
+        "fa": "دریافت جاسازی، تصویر یا خوراک شبکه اجتماعی."
+      },
+      "hint": {
+        "fa": "در صورت فیلتر یا کندی، مهلت انتظار کوتاه بدهید."
       }
     },
     {
       "id": "google-services",
-      "priority": 70,
+      "priority": 75,
       "match": {
-        "host_contains": [
-          "googleapis",
-          "gstatic",
-          "google-analytics",
-          "googletagmanager",
-          "google.com"
+        "host_suffix": [
+          "googleapis.com",
+          "gstatic.com",
+          "google.com",
+          "googleusercontent.com"
         ]
       },
       "category": "google",
@@ -237,13 +486,13 @@
         "timeout_sec": 3
       },
       "title": {
-        "fa": "سرویس گوگل، فونت یا API خارجی"
+        "fa": "سرویس گوگل"
       },
       "desc": {
-        "fa": "ارتباط با سرویس‌های گوگل (آمار بازدید، مپ، Search Console یا فونت)."
+        "fa": "اتصال به نقشه، فونت، ورود یا وب‌سرویس گوگل."
       },
       "hint": {
-        "fa": "ستون علت و تابع فراخواننده را بررسی کنید؛ در صورت کندی روی سرور، تایم‌اوت کوتاه قرار دهید."
+        "fa": "ستون علت را بررسی کرده و در صورت کندی محدود کنید."
       }
     }
   ]
