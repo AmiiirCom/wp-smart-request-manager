@@ -25,9 +25,13 @@ if ( '' === $secret_b64 ) {
 	fail( 'SRM_SIGNING_PRIVATE_KEY environment variable is empty.' );
 }
 
+$secret_b64 = (string) preg_replace( '/\s+/', '', $secret_b64 );
 $secret_key = base64_decode( $secret_b64, true );
-if ( false === $secret_key || SODIUM_CRYPTO_SIGN_SECRETKEYBYTES !== strlen( $secret_key ) ) {
-	fail( 'SRM_SIGNING_PRIVATE_KEY is not a valid base64-encoded Ed25519 secret key.' );
+if ( false === $secret_key ) {
+	fail( 'SRM_SIGNING_PRIVATE_KEY is not valid base64 (cleaned length: ' . strlen( $secret_b64 ) . ' chars, expected: 88).' );
+}
+if ( SODIUM_CRYPTO_SIGN_SECRETKEYBYTES !== strlen( $secret_key ) ) {
+	fail( 'SRM_SIGNING_PRIVATE_KEY decoded to ' . strlen( $secret_key ) . ' bytes (expected: ' . SODIUM_CRYPTO_SIGN_SECRETKEYBYTES . ').' );
 }
 
 if ( ! is_dir( $rules_dir ) ) {
