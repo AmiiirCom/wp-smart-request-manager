@@ -1,0 +1,250 @@
+{
+  "type": "rules",
+  "rules": [
+    {
+      "id": "woodmart-xtemos",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "xtemos.com"
+        ]
+      },
+      "category": "theme-update",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرور پچ و به‌روزرسانی پوسته Woodmart"
+      },
+      "desc": {
+        "fa": "بررسی پچ‌های رفع اشکال، لایسنس یا نسخه جدید پوسته وودمارت."
+      },
+      "hint": {
+        "fa": "در کارکرد روزمره فروشگاه حیاتی نیست. برای سرعت پیشخوان در محدوده پیشخوان قابل مسدودسازی است."
+      }
+    },
+    {
+      "id": "elementor-cloud",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "elementor.com"
+        ]
+      },
+      "category": "plugin-service",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس اطلاعات و اعلان‌های Elementor"
+      },
+      "desc": {
+        "fa": "ارتباط المنتور برای اعلان‌ها، کتابخانه قالب‌های ابری یا وضعیت حساب."
+      },
+      "hint": {
+        "fa": "روی نمایش صفحات سایت اثری ندارد. تنها هنگام استفاده از کتابخانه ابری المنتور لازم است آزاد باشد."
+      }
+    },
+    {
+      "id": "caching-optimization",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "perfmatters.io",
+          "wp-rocket.me",
+          "litespeedtech.com",
+          "quic.cloud"
+        ]
+      },
+      "category": "optimization",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "سرویس افزونه بهینه‌سازی یا کش"
+      },
+      "desc": {
+        "fa": "اتصال برای بررسی نسخه، لایسنس، Critical CSS یا سرویس بهینه‌سازی تصویر/CDN."
+      },
+      "hint": {
+        "fa": "اگر از سرویس ابری آن (مثل QUIC.cloud یا RUCSS) استفاده می‌کنید آزاد بگذارید؛ در غیر این صورت در پیشخوان محدود کنید."
+      }
+    },
+    {
+      "id": "woocommerce-helper",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "woocommerce.com"
+        ]
+      },
+      "category": "plugin-license",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس Helper و اشتراک WooCommerce"
+      },
+      "desc": {
+        "fa": "بررسی اشتراک‌ها، افزونه‌های تجاری یا اعلان‌های ووکامرس."
+      },
+      "hint": {
+        "fa": "اگر افزونه تجاری متصل به woocommerce.com ندارید، محدودسازی آن در پیشخوان کم‌ریسک است."
+      }
+    },
+    {
+      "id": "wpcode-library",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "wpcode.com"
+        ]
+      },
+      "category": "plugin-service",
+      "risk": "safe",
+      "recommend": {
+        "status": "block",
+        "scope": "admin",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس و کتابخانه WPCode"
+      },
+      "desc": {
+        "fa": "دریافت کتابخانه اسنیپت‌ها یا اعلان‌های افزونه WPCode."
+      },
+      "hint": {
+        "fa": "اسنیپت‌های ثبت‌شده محلی هستند؛ محدودسازی در پیشخوان معمولاً بی‌خطر است."
+      }
+    },
+    {
+      "id": "seo-plugins-cloud",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "rankmath.com",
+          "yoast.com",
+          "yoast.net"
+        ]
+      },
+      "category": "seo",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "admin",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "سرویس ابری افزونه سئو"
+      },
+      "desc": {
+        "fa": "اتصال به سرور Rank Math / Yoast برای لایسنس، آنالیتیکس یا امتیازدهی ابری."
+      },
+      "hint": {
+        "fa": "در صورت عدم استفاده از ابزارهای ابری/اتصال گوگل، می‌توانید تایم‌اوت محدود بدهید."
+      }
+    },
+    {
+      "id": "ai-providers",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "api.openai.com",
+          "api.anthropic.com",
+          "generativelanguage.googleapis.com",
+          "api.mistral.ai",
+          "openrouter.ai",
+          "api.deepseek.com",
+          "api.groq.com"
+        ]
+      },
+      "category": "ai",
+      "risk": "caution",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس هوش مصنوعی (AI API)"
+      },
+      "desc": {
+        "fa": "اتصال هسته وردپرس یا افزونه‌ها به ارائه‌دهنده هوش مصنوعی برای تولید محتوا یا پردازش متن."
+      },
+      "hint": {
+        "fa": "در صورت استفاده از قابلیت‌های AI آزاد بگذارید؛ در غیر این صورت می‌توانید محدود کنید."
+      }
+    },
+    {
+      "id": "security-antispam-captcha",
+      "priority": 90,
+      "match": {
+        "host_contains": [
+          "wordfence.com",
+          "akismet.com",
+          "cleantalk.org",
+          "hcaptcha.com",
+          "challenges.cloudflare.com",
+          "recaptcha"
+        ]
+      },
+      "category": "security",
+      "risk": "caution",
+      "recommend": {
+        "status": "allow",
+        "scope": "all",
+        "timeout_sec": 0
+      },
+      "title": {
+        "fa": "سرویس امنیت، ضداسپم یا کپچا"
+      },
+      "desc": {
+        "fa": "اعتبارسنجی فرم‌ها، بررسی IPهای مخرب یا فیلتر هرزنامه."
+      },
+      "hint": {
+        "fa": "پیش از مسدودسازی مطمئن شوید فرم‌های ورود/ثبت‌نام یا دیدگاه‌ها از کار نمی‌افتند."
+      }
+    },
+    {
+      "id": "google-services",
+      "priority": 70,
+      "match": {
+        "host_contains": [
+          "googleapis",
+          "gstatic",
+          "google-analytics",
+          "googletagmanager",
+          "google.com"
+        ]
+      },
+      "category": "google",
+      "risk": "caution",
+      "recommend": {
+        "status": "timeout",
+        "scope": "all",
+        "timeout_sec": 3
+      },
+      "title": {
+        "fa": "سرویس گوگل، فونت یا API خارجی"
+      },
+      "desc": {
+        "fa": "ارتباط با سرویس‌های گوگل (آمار بازدید، مپ، Search Console یا فونت)."
+      },
+      "hint": {
+        "fa": "ستون علت و تابع فراخواننده را بررسی کنید؛ در صورت کندی روی سرور، تایم‌اوت کوتاه قرار دهید."
+      }
+    }
+  ]
+}
