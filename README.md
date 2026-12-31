@@ -1,0 +1,1 @@
+# wp-smart-request-manager
