@@ -1,2 +1,45 @@
+# Secrets, keys & local credentials (never commit)
+key.txt
+*.key
+*.pem
+*.p12
+*.pfx
+*.sig
+genkey.php
+.env
+.env.*
+
+# Build & release artifacts
+build/
+*.zip
+
+# Dependencies & tooling caches
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+.phpunit.result.cache
+
+# IDE & editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini
+
+# Logs & temporary backups
+*.log
+*.bak
+*.tmp
+*.orig
+debug.log
+
 genkey.php
 key.txt
